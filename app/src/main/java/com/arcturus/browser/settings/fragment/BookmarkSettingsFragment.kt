@@ -90,27 +90,61 @@ class BookmarkSettingsFragment : AbstractSettingsFragment() {
             onClick = this::showDeleteBookmarksDialog
         )
         bindSortOrderPreference()
+        bindImportModePreference()
     }
 
     private fun bindSortOrderPreference() {
-        val sortPreference = findPreference<androidx.preference.ListPreference>(SETTINGS_SORT_ORDER)
+        val sortPreference = findPreference<androidx.preference.Preference>(SETTINGS_SORT_ORDER)
             ?: return
-        sortPreference.value = userPreferences.bookmarkSortOrder.toPreferenceValue()
-        sortPreference.summary = sortPreference.entry
-        sortPreference.setOnPreferenceChangeListener { preference, newValue ->
-            val order = (newValue as? String).toSortOrder()
-            userPreferences.bookmarkSortOrder = order
-            val listPref = preference as? androidx.preference.ListPreference
-                ?: return@setOnPreferenceChangeListener true
-            // Update summary to the newly selected entry; ListPreference updates value after this callback.
-            val index = listPref.findIndexOfValue(newValue as? String)
-            listPref.summary = if (index >= 0) {
-                listPref.entries?.getOrNull(index)
-            } else {
-                listPref.entry
-            }
+        sortPreference.summary = sortOrderLabel(userPreferences.bookmarkSortOrder)
+        sortPreference.setOnPreferenceClickListener {
+            val values = resources.getStringArray(R.array.bookmark_sort_order_values)
+            val labels = resources.getStringArray(R.array.bookmark_sort_order_labels)
+            val checked = values.indexOf(userPreferences.bookmarkSortOrder.toPreferenceValue())
+            MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.bookmark_sort_order)
+                .setSingleChoiceItems(labels, checked) { dialog, which ->
+                    userPreferences.bookmarkSortOrder = values[which].toSortOrder()
+                    sortPreference.summary = labels[which]
+                    dialog.dismiss()
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
             true
         }
+    }
+
+    private fun bindImportModePreference() {
+        val modePreference = findPreference<androidx.preference.Preference>(SETTINGS_IMPORT_MODE)
+            ?: return
+        modePreference.summary = importModeLabel(userPreferences.bookmarkImportMode)
+        modePreference.setOnPreferenceClickListener {
+            val values = resources.getStringArray(R.array.bookmark_import_mode_values)
+            val labels = resources.getStringArray(R.array.bookmark_import_mode_labels)
+            val checked = values.indexOf(userPreferences.bookmarkImportMode)
+            MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.bookmark_import_behaviour)
+                .setSingleChoiceItems(labels, checked) { dialog, which ->
+                    userPreferences.bookmarkImportMode = values[which]
+                    modePreference.summary = labels[which]
+                    dialog.dismiss()
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+            true
+        }
+    }
+
+    private fun sortOrderLabel(order: BookmarkSortOrder): String {
+        val values = resources.getStringArray(R.array.bookmark_sort_order_values)
+        val labels = resources.getStringArray(R.array.bookmark_sort_order_labels)
+        return labels.getOrElse(values.indexOf(order.toPreferenceValue())) { order.name }
+    }
+
+    private fun importModeLabel(value: String): String {
+        val values = resources.getStringArray(R.array.bookmark_import_mode_values)
+        val labels = resources.getStringArray(R.array.bookmark_import_mode_labels)
+        return labels.getOrElse(values.indexOf(value)) { value }
     }
 
     private fun BookmarkSortOrder.toPreferenceValue(): String = when (this) {
@@ -348,6 +382,7 @@ class BookmarkSettingsFragment : AbstractSettingsFragment() {
         private const val SETTINGS_IMPORT = "import_bookmark"
         private const val SETTINGS_DELETE_BOOKMARKS = "delete_bookmarks"
         private const val SETTINGS_SORT_ORDER = "bookmark_sort_order"
+        private const val SETTINGS_IMPORT_MODE = "bookmark_import_mode"
 
     }
 }

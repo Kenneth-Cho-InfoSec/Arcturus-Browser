@@ -6,6 +6,8 @@ package com.arcturus.browser.settings.activity
 import com.arcturus.browser.R
 import com.arcturus.browser.browser.ui.ChromeBackgroundImageStore
 import com.arcturus.browser.settings.fragment.AbstractSettingsFragment
+import com.arcturus.browser.utils.MotionPolicy
+import com.arcturus.browser.preference.UserPreferences
 import com.arcturus.browser.settings.fragment.RootSettingsFragment
 import android.os.Bundle
 import android.view.MenuItem
@@ -28,6 +30,13 @@ class SettingsActivity : ThemableSettingsActivity(),
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) {
+            if (MotionPolicy.isReduceMotion(this, userPreferences)) {
+                overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, R.anim.settings_page_fade_in, 0)
+            } else {
+                overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, R.anim.settings_activity_enter, 0)
+            }
+        }
         setContentView(R.layout.settings_root)
         applySettingsBackground()
         setSupportActionBar(findViewById(R.id.toolbar))
@@ -78,13 +87,23 @@ class SettingsActivity : ThemableSettingsActivity(),
         )
         fragment.arguments = args
         // Replace the existing Fragment with the new Fragment
-        supportFragmentManager.beginTransaction()
-            .setCustomAnimations(
-                R.anim.slide_in_from_right,
-                R.anim.fade_out_scale,
-                R.anim.fade_in_scale,
-                R.anim.slide_out_to_right
+        val anims = if (MotionPolicy.isReduceMotion(this, userPreferences)) {
+            intArrayOf(
+                R.anim.settings_page_fade_in,
+                R.anim.settings_page_fade_out,
+                R.anim.settings_page_fade_in,
+                R.anim.settings_page_fade_out,
             )
+        } else {
+            intArrayOf(
+                R.anim.settings_page_enter,
+                R.anim.settings_page_exit,
+                R.anim.settings_page_pop_enter,
+                R.anim.settings_page_pop_exit,
+            )
+        }
+        supportFragmentManager.beginTransaction()
+            .setCustomAnimations(anims[0], anims[1], anims[2], anims[3])
             .replace(R.id.root, fragment)
             .addToBackStack(null)
             .commit()
@@ -137,6 +156,15 @@ class SettingsActivity : ThemableSettingsActivity(),
             return true
         }
         return super.onOptionsItemSelected(item)
+    }
+
+    override fun finish() {
+        super.finish()
+        if (MotionPolicy.isReduceMotion(this, userPreferences)) {
+            overrideActivityTransition(OVERRIDE_TRANSITION_CLOSE, R.anim.settings_page_fade_out, 0)
+        } else {
+            overrideActivityTransition(OVERRIDE_TRANSITION_CLOSE, R.anim.settings_activity_exit, 0)
+        }
     }
 
     private fun returnToBrowser() {

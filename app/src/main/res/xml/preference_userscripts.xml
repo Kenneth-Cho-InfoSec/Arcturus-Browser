@@ -3,12 +3,12 @@
     <PreferenceCategory android:title="@string/userscripts_options">
         <SwitchPreferenceCompat
             android:defaultValue="false"
-            android:icon="@drawable/ic_action_plus"
+            android:icon="@drawable/ic_permission_code"
             android:key="userscripts_enabled"
             android:summary="@string/userscripts_enabled_summary"
             android:title="@string/userscripts_enable" />
         <Preference
-            android:icon="@drawable/ic_action_plus"
+            android:icon="@drawable/ic_folder"
             android:key="userscripts_import_file"
             android:summary="@string/userscripts_import_file_summary"
             android:title="@string/userscripts_import_file" />
@@ -18,7 +18,7 @@
             android:summary="@string/userscripts_write_summary"
             android:title="@string/userscripts_write" />
         <Preference
-            android:icon="@drawable/ic_settings_globe"
+            android:icon="@drawable/ic_favicon_link"
             android:key="userscripts_import_url"
             android:summary="@string/userscripts_import_url_summary"
             android:title="@string/userscripts_import_url" />

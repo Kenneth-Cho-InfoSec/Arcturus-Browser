@@ -10,19 +10,19 @@
             android:title="@string/window" />
         <SwitchPreferenceCompat
             android:defaultValue="false"
-            android:icon="@drawable/ic_settings_privacy"
+            android:icon="@drawable/ic_block"
             android:key="block_automatic_popups"
             android:summary="@string/block_automatic_popups_summary"
             android:title="@string/block_automatic_popups" />
         <SwitchPreferenceCompat
             android:defaultValue="true"
-            android:icon="@drawable/ic_settings_privacy"
+            android:icon="@drawable/ic_settings_cookie"
             android:key="allow_cookies"
             android:summary="@string/recommended"
             android:title="@string/cookies" />
         <SwitchPreferenceCompat
             android:defaultValue="false"
-            android:icon="@drawable/ic_settings_privacy"
+            android:icon="@drawable/ic_settings_privacy_incognito"
             android:key="incognito_cookies"
             android:title="@string/incognito_cookies" />
         <SwitchPreferenceCompat
@@ -31,15 +31,15 @@
             android:key="restore_tabs"
             android:title="@string/restore" />
         <Preference
-            android:icon="@drawable/ic_settings_text"
+            android:icon="@drawable/ic_action_console"
             android:key="text_encoding"
             android:title="@string/text_encoding" />
         <Preference
-            android:icon="@drawable/ic_action_desktop"
+            android:icon="@drawable/ic_page_tools"
             android:key="rendering_mode"
             android:title="@string/rendering_mode" />
         <Preference
-            android:icon="@drawable/ic_settings_globe"
+            android:icon="@drawable/ic_favicon_link"
             android:key="url_contents"
             android:title="@string/url_contents" />
     </PreferenceCategory>

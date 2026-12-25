@@ -9,6 +9,7 @@ import com.arcturus.browser.adblock.parser.HostsFileParser
 import com.arcturus.browser.browser.di.HostsClient
 import com.arcturus.browser.concurrency.CoroutineDispatchers
 import com.arcturus.browser.log.Logger
+import com.arcturus.browser.malware.MalwareDefinitionSource
 import com.arcturus.browser.preference.UserPreferences
 import io.reactivex.rxjava3.core.Single
 import kotlinx.coroutines.CoroutineScope
@@ -59,8 +60,18 @@ class AdblockSnapshotManager @Inject constructor(
 
     private val refreshMutex = Mutex()
 
+    /**
+     * Cached domain-definition list for the chosen
+     * [UserPreferences.malwareDefinitionSource], or null when the bundled
+     * assets should be served instead. The cached file is kept (never
+     * deleted) when the source or a refresh fails.
+     */
     fun snapshotHostsFile(): File? =
-        File(snapshotDirectory(), HOSTS_FILE_NAME).takeIf(File::isFile)
+        if (userPreferences.malwareDefinitionSource == MalwareDefinitionSource.BUNDLED) {
+            null
+        } else {
+            File(snapshotDirectory(), HOSTS_FILE_NAME).takeIf(File::isFile)
+        }
 
     fun snapshotUboFile(): File? =
         File(snapshotDirectory(), UBO_FILE_NAME).takeIf(File::isFile)
@@ -89,7 +100,10 @@ class AdblockSnapshotManager @Inject constructor(
      */
     suspend fun refreshIfStale(): Boolean {
         if (!userPreferences.filterListsAutoUpdate) return false
-        if (snapshotHostsFile() == null || snapshotUboFile() == null) return false
+        if (snapshotUboFile() == null) return false
+        if (userPreferences.malwareDefinitionSource != MalwareDefinitionSource.BUNDLED &&
+            snapshotHostsFile() == null
+        ) return false
         if (isFresh()) return false
         if (userPreferences.filterListsWifiOnly && isMetered()) return false
         return refresh(force = false)
@@ -103,6 +117,49 @@ class AdblockSnapshotManager @Inject constructor(
         refreshLocked(force)
     }
 
+    /**
+     * Download the currently chosen malware domain-definition source now
+     * (manual refresh / source change in settings). Returns true when a list
+     * for the chosen source is installed afterwards; on failure the previous
+     * cache and the bundled assets are kept untouched.
+     */
+    suspend fun downloadMalwareDefinitions(): Boolean = refreshMutex.withLock {
+        val source = userPreferences.malwareDefinitionSource
+        if (source == MalwareDefinitionSource.BUNDLED) return@withLock true
+        try {
+            downloadHostsLocked(force = true)
+        } catch (exception: Exception) {
+            logger.log(TAG, "Malware definition source download failed", exception)
+        }
+        hostsInstalledForCurrentSource()
+    }
+
+    private fun hostsInstalledForCurrentSource(): Boolean =
+        preferences().getString(KEY_INSTALLED_HOSTS_SOURCE, null) ==
+            userPreferences.malwareDefinitionSource.name &&
+            File(snapshotDirectory(), HOSTS_FILE_NAME).isFile
+
+    private fun downloadHostsLocked(force: Boolean): Boolean {
+        val source = userPreferences.malwareDefinitionSource
+        val url = source.downloadUrl ?: return false
+        return downloadFile(
+            url = url,
+            fileName = HOSTS_FILE_NAME,
+            // Per-source ETag: a list from another source must never answer 304.
+            etagKey = "${KEY_HOSTS_ETAG}_${source.name.lowercase()}",
+            updatedAtKey = KEY_HOSTS_UPDATED_AT,
+            countKey = KEY_HOSTS_COUNT,
+            force = force,
+            validator = { file -> validateHosts(file, source.minEntries) },
+            transformer = if (source.normalizeAbpDomains) {
+                { file: File -> normalizeAbpDomains(file) }
+            } else {
+                { _: File -> }
+            },
+            expectedSourceTag = source.name
+        )
+    }
+
     private suspend fun refreshLocked(force: Boolean): Boolean {
         if (!force) {
             if (!userPreferences.filterListsAutoUpdate) return false
@@ -110,15 +167,13 @@ class AdblockSnapshotManager @Inject constructor(
         }
         var changed = false
         try {
-            changed = downloadFile(
-                url = HOSTS_URL,
-                fileName = HOSTS_FILE_NAME,
-                etagKey = KEY_HOSTS_ETAG,
-                updatedAtKey = KEY_HOSTS_UPDATED_AT,
-                countKey = KEY_HOSTS_COUNT,
-                force = force,
-                validator = ::validateHosts
-            ) || changed
+            // The domain-definition source has its own auto-update toggle:
+            // without it, the chosen list is only fetched on manual refresh.
+            if (userPreferences.malwareDefinitionSource != MalwareDefinitionSource.BUNDLED &&
+                (force || userPreferences.malwareDefinitionsAutoUpdate)
+            ) {
+                changed = downloadHostsLocked(force) || changed
+            }
             changed = downloadFile(
                 url = UBO_URL,
                 fileName = UBO_FILE_NAME,
@@ -147,7 +202,10 @@ class AdblockSnapshotManager @Inject constructor(
         val now = System.currentTimeMillis()
         val hostsAt = preferences().getLong(KEY_HOSTS_UPDATED_AT, 0)
         val uboAt = preferences().getLong(KEY_UBO_UPDATED_AT, 0)
-        return hostsAt > 0 && uboAt > 0 && now - hostsAt < intervalMs && now - uboAt < intervalMs
+        val source = userPreferences.malwareDefinitionSource
+        val hostsFresh = source == MalwareDefinitionSource.BUNDLED ||
+            (hostsAt > 0 && now - hostsAt < intervalMs && hostsInstalledForCurrentSource())
+        return hostsFresh && uboAt > 0 && now - uboAt < intervalMs
     }
 
     private fun isMetered(): Boolean {
@@ -171,19 +229,26 @@ class AdblockSnapshotManager @Inject constructor(
         updatedAtKey: String,
         countKey: String,
         force: Boolean,
-        validator: (File) -> Int
+        validator: (File) -> Int,
+        transformer: (File) -> Unit = { },
+        expectedSourceTag: String? = null
     ): Boolean {
         if (!force && isFresh()) return false
         val directory = snapshotDirectory().apply { mkdirs() }
         val current = File(directory, fileName)
         val client = okHttpClient.blockingGet()
+        // No manual Accept-Encoding: OkHttp transparently handles gzip replies.
+        val sourceMatches = expectedSourceTag == null ||
+            preferences().getString(KEY_INSTALLED_HOSTS_SOURCE, null) == expectedSourceTag
         val request = Request.Builder()
             .url(url)
             .cacheControl(CacheControl.FORCE_NETWORK)
             .header("User-Agent", USER_AGENT)
             .apply {
-                preferences().getString(etagKey, null)?.takeIf(String::isNotBlank)?.let {
-                    header("If-None-Match", it)
+                if (sourceMatches) {
+                    preferences().getString(etagKey, null)?.takeIf(String::isNotBlank)?.let {
+                        header("If-None-Match", it)
+                    }
                 }
             }
             .get()
@@ -223,6 +288,7 @@ class AdblockSnapshotManager @Inject constructor(
                         output.fd.sync()
                     }
                 }
+                transformer(temporary)
                 val parsedCount = try {
                     validator(temporary)
                 } catch (exception: Exception) {
@@ -241,6 +307,9 @@ class AdblockSnapshotManager @Inject constructor(
                     putLong(updatedAtKey, System.currentTimeMillis())
                     putInt(countKey, parsedCount)
                     putString(etagKey, response.header("ETag") ?: "")
+                    if (expectedSourceTag != null) {
+                        putString(KEY_INSTALLED_HOSTS_SOURCE, expectedSourceTag)
+                    }
                 }
                 logger.log(TAG, "Installed $fileName ($parsedCount entries)")
                 return true
@@ -250,11 +319,11 @@ class AdblockSnapshotManager @Inject constructor(
         }
     }
 
-    private fun validateHosts(file: File): Int {
+    private fun validateHosts(file: File, minDomains: Int = MIN_HOSTS_DOMAINS): Int {
         val domains = file.reader().use { reader ->
             hostsFileParserProvider.get().parseInput(reader)
         }
-        if (domains.size < MIN_HOSTS_DOMAINS) {
+        if (domains.size < minDomains) {
             throw IllegalStateException("Too few hosts domains: ${domains.size}")
         }
         return domains.size
@@ -301,5 +370,35 @@ class AdblockSnapshotManager @Inject constructor(
         private const val KEY_UBO_UPDATED_AT = "updated_at_ubo"
         private const val KEY_HOSTS_COUNT = "count_hosts"
         private const val KEY_UBO_COUNT = "count_ubo"
+        private const val KEY_INSTALLED_HOSTS_SOURCE = "installed_hosts_source"
+
+        private val PLAIN_DOMAIN = Regex("[A-Za-z0-9_.-]+")
     }
+
+    /**
+     * Rewrites ABP-style domain rules (`||example.com^`, optional `$`
+     * options) and plain domain lines as hosts-format lines the hosts
+     * parser understands. Comments, exception rules and unparseable
+     * lines are dropped.
+     */
+    internal fun normalizeAbpDomains(file: File) {
+        val domains = file.readLines().mapNotNull { raw ->
+            val line = raw.trim()
+            when {
+                line.isEmpty() || line.startsWith("#") || line.startsWith("!") ||
+                    line.startsWith("@@") -> null
+                line.startsWith("||") -> line.drop(2)
+                    .takeWhile { it.isDomainChar() }
+                    .takeIf(String::isNotBlank)
+                PLAIN_DOMAIN.matches(line) -> line
+                else -> null
+            }
+        }
+        file.bufferedWriter().use { writer ->
+            domains.forEach { writer.write("0.0.0.0 $it\n") }
+        }
+    }
+
+    private fun Char.isDomainChar(): Boolean =
+        isLetterOrDigit() || this == '.' || this == '-' || this == '_'
 }

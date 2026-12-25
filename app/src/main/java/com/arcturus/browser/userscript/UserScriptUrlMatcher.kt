@@ -4,14 +4,38 @@ import java.net.URI
 
 /** Safe, bounded matching for @match and the common userscript @include form. */
 object UserScriptUrlMatcher {
-    fun matches(metadata: UserScriptMetadata, url: String): Boolean {
-        val uri = runCatching { URI(url) }.getOrNull() ?: return false
-        if (uri.scheme !in setOf("http", "https")) return false
-        if (metadata.matches.none { matchPattern(it, uri) } &&
-            metadata.includes.none { includePattern(it, url) }
-        ) return false
-        return metadata.excludes.none { pattern ->
-            matchPattern(pattern, uri) || includePattern(pattern, url)
+
+    /** One metadata rule and whether it applies to the tested URL. */
+    data class RuleResult(val rule: String, val kind: Kind, val matched: Boolean) {
+        enum class Kind { MATCH, INCLUDE, EXCLUDE }
+    }
+
+    fun matches(metadata: UserScriptMetadata, url: String): Boolean =
+        evaluate(metadata, url).let { results ->
+            results.any { it.kind != RuleResult.Kind.EXCLUDE && it.matched } &&
+                results.none { it.kind == RuleResult.Kind.EXCLUDE && it.matched }
+        }
+
+    /** Every @match/@include/@exclude rule with its outcome, for the match tester UI. */
+    fun evaluate(metadata: UserScriptMetadata, url: String): List<RuleResult> {
+        val uri = runCatching { URI(url) }.getOrNull()
+        val valid = uri != null && uri.scheme in setOf("http", "https")
+        return buildList {
+            metadata.matches.forEach {
+                add(RuleResult(it, RuleResult.Kind.MATCH, valid && matchPattern(it, uri!!)))
+            }
+            metadata.includes.forEach {
+                add(RuleResult(it, RuleResult.Kind.INCLUDE, valid && includePattern(it, url)))
+            }
+            metadata.excludes.forEach {
+                add(
+                    RuleResult(
+                        it,
+                        RuleResult.Kind.EXCLUDE,
+                        valid && (matchPattern(it, uri!!) || includePattern(it, url)),
+                    ),
+                )
+            }
         }
     }
 

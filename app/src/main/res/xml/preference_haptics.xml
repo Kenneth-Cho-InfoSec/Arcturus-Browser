@@ -2,33 +2,40 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
     <PreferenceCategory android:title="@string/settings_haptics">
         <androidx.preference.SwitchPreferenceCompat
-            android:icon="@drawable/ic_settings_haptics"
+            android:icon="@drawable/ic_settings_vibration"
             android:key="haptics_global"
             android:title="@string/settings_haptics_global" />
         <Preference
-            android:icon="@drawable/ic_settings_haptics"
+            android:icon="@drawable/ic_action_screenshot"
             android:key="haptics_screenshot"
             android:title="@string/settings_haptics_screenshot" />
         <Preference
-            android:icon="@drawable/ic_settings_haptics"
+            android:icon="@drawable/ic_action_swap_rail"
             android:key="haptics_rail"
             android:title="@string/settings_haptics_rail" />
         <Preference
-            android:icon="@drawable/ic_settings_haptics"
+            android:icon="@drawable/ic_action_palette"
             android:key="haptics_presets"
             android:title="@string/settings_haptics_presets"
             android:summary="@string/settings_haptics_presets_summary" />
         <androidx.preference.SwitchPreferenceCompat
-            android:icon="@drawable/ic_settings_haptics"
+            android:icon="@drawable/ic_action_vibration"
             android:key="haptics_interactions"
             android:title="@string/settings_haptics_interactions"
             android:summary="@string/settings_haptics_interactions_summary" />
-        <Preference android:key="haptics_tabs" android:title="@string/settings_haptics_tabs" />
-        <Preference android:key="haptics_bookmarks" android:title="@string/settings_haptics_bookmarks" />
-        <Preference android:key="haptics_qr" android:title="@string/settings_haptics_qr" />
-        <Preference android:key="haptics_downloads" android:title="@string/settings_haptics_downloads" />
-        <Preference android:key="haptics_adblock" android:title="@string/settings_haptics_adblock" />
-        <Preference android:key="haptics_permissions" android:title="@string/settings_haptics_permissions" />
-        <Preference android:key="haptics_refresh" android:title="@string/settings_haptics_refresh" />
+        <Preference android:key="haptics_tabs"
+            android:icon="@drawable/ic_action_tabs" android:title="@string/settings_haptics_tabs" />
+        <Preference android:key="haptics_bookmarks"
+            android:icon="@drawable/ic_bookmark" android:title="@string/settings_haptics_bookmarks" />
+        <Preference android:key="haptics_qr"
+            android:icon="@drawable/ic_action_qr_code" android:title="@string/settings_haptics_qr" />
+        <Preference android:key="haptics_downloads"
+            android:icon="@drawable/ic_settings_download" android:title="@string/settings_haptics_downloads" />
+        <Preference android:key="haptics_adblock"
+            android:icon="@drawable/ic_settings_shield" android:title="@string/settings_haptics_adblock" />
+        <Preference android:key="haptics_permissions"
+            android:icon="@drawable/ic_secured" android:title="@string/settings_haptics_permissions" />
+        <Preference android:key="haptics_refresh"
+            android:icon="@drawable/ic_action_refresh" android:title="@string/settings_haptics_refresh" />
     </PreferenceCategory>
 </PreferenceScreen>

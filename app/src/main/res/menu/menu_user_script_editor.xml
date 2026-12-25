@@ -1,12 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
+    <!-- Icon-only actions keep the toolbar title readable; the titles stay as
+         accessibility labels. -->
+    <item
+        android:id="@+id/action_find_userscript"
+        android:icon="@drawable/ic_search"
+        android:title="@string/userscripts_find"
+        app:iconTint="?attr/iconColor"
+        app:showAsAction="always" />
     <item
         android:id="@+id/action_test_userscript_match"
+        android:icon="@drawable/ic_action_science"
         android:title="@string/userscript_studio_test_match"
-        app:showAsAction="ifRoom" />
+        app:iconTint="?attr/iconColor"
+        app:showAsAction="always" />
     <item
         android:id="@+id/action_save_userscript"
+        android:icon="@drawable/ic_action_check"
         android:title="@string/action_save"
+        app:iconTint="?attr/iconColor"
         app:showAsAction="always" />
 </menu>

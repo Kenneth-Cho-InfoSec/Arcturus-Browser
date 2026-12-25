@@ -29,6 +29,26 @@ fun <T> AlertDialog.Builder.withSingleChoiceItems(
 /**
  * Ensures that the dialog is appropriately sized and displays it.
  */
+/**
+ * Renders [which] as a filled primary button so the dialog's main action stands out
+ * from the plain text buttons next to it.
+ */
+fun AlertDialog.highlightButton(which: Int) {
+    val button = getButton(which) as? com.google.android.material.button.MaterialButton ?: return
+    val primary = com.google.android.material.color.MaterialColors.getColor(
+        button,
+        com.arcturus.browser.R.attr.colorPrimary,
+        android.graphics.Color.GRAY,
+    )
+    val onPrimary = com.google.android.material.color.MaterialColors.getColor(
+        button,
+        com.arcturus.browser.R.attr.colorOnPrimary,
+        android.graphics.Color.WHITE,
+    )
+    button.backgroundTintList = android.content.res.ColorStateList.valueOf(primary)
+    button.setTextColor(onPrimary)
+}
+
 fun AlertDialog.Builder.resizeAndShow(): Dialog =
     show().also {
         BrowserDialog.setDialogSize(context, it)

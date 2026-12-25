@@ -73,6 +73,7 @@ class BrowserCoreChooserActivity : AppCompatActivity() {
         installSplashScreen()
         ThemeApplication.applySavedTheme(this)
         super.onCreate(savedInstanceState)
+        applyWindowBackgroundForSavedTheme()
         preferences = BrowserCorePreferences(applicationContext)
         userPreferences = UserPreferences(
             getSharedPreferences(USER_PREFERENCES, MODE_PRIVATE),
@@ -112,6 +113,27 @@ class BrowserCoreChooserActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         if (currentStep == SetupStep.CORE && ::statusView.isInitialized) updateStatus()
+    }
+
+    /**
+     * The splash post-theme is Light, so the window can flash white before content lands.
+     * Repaint it from the saved theme (BLACK = pitch black, DARK = dark surface) so the
+     * chooser background matches the browser in every mode.
+     */
+    private fun applyWindowBackgroundForSavedTheme() {
+        val prefs = getSharedPreferences(USER_PREFERENCES, MODE_PRIVATE)
+        val saved = AppTheme.entries.firstOrNull {
+            it.value == prefs.getInt(THEME_KEY, AppTheme.LIGHT.value)
+        } ?: AppTheme.LIGHT
+        val colorRes = when (saved.effective(this)) {
+            AppTheme.BLACK -> android.R.color.black
+            AppTheme.DARK -> com.arcturus.browser.R.color.md3_dark_surface
+            else -> com.arcturus.browser.R.color.md3_surface
+        }
+        window.setBackgroundDrawableResource(colorRes)
+        findViewById<View>(R.id.onboarding_root)?.setBackgroundColor(
+            androidx.core.content.ContextCompat.getColor(this, colorRes)
+        )
     }
 
     private fun showCurrentStep() {
@@ -574,6 +596,7 @@ class BrowserCoreChooserActivity : AppCompatActivity() {
     companion object {
         const val EXTRA_MANAGE_ONLY = "manage_only"
         private const val USER_PREFERENCES = "settings"
+        private const val THEME_KEY = "Theme"
         private const val STATE_STEP = "setup_step"
         private const val STATE_CORE = "setup_core"
     }

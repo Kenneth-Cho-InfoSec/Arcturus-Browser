@@ -2,18 +2,18 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
     <PreferenceCategory android:title="@string/debug_title">
         <Preference
-            android:icon="@drawable/ic_settings_globe"
+            android:icon="@drawable/ic_webpage"
             android:key="browser_core"
             android:title="@string/debug_browser_core" />
         <SwitchPreferenceCompat
             android:defaultValue="false"
-            android:icon="@drawable/ic_settings_globe"
+            android:icon="@drawable/ic_settings_link_engine"
             android:key="force_same_engine"
             android:summary="@string/debug_force_same_engine_summary"
             android:title="@string/debug_force_same_engine" />
         <SwitchPreferenceCompat
             android:defaultValue="false"
-            android:icon="@drawable/ic_settings_globe"
+            android:icon="@drawable/ic_settings_bridge"
             android:key="antares_coordinate_bridge"
             android:summary="@string/debug_antares_coordinate_bridge_summary"
             android:title="@string/debug_antares_coordinate_bridge" />
@@ -25,8 +25,14 @@
             android:title="@string/debug_elements_html_beautify"/>
         <SwitchPreferenceCompat
             android:defaultValue="false"
-            android:icon="@drawable/ic_settings_debug"
+            android:icon="@drawable/ic_settings_bug"
             android:key="leak_canary_enabled"
             android:title="@string/debug_leak_canary"/>
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:icon="@drawable/ic_frozen"
+            android:key="particle_tab_vanish"
+            android:summary="@string/debug_particle_tab_vanish_summary"
+            android:title="@string/debug_particle_tab_vanish"/>
     </PreferenceCategory>
 </PreferenceScreen>

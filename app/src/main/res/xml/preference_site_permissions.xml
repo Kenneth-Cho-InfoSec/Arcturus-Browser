@@ -3,11 +3,11 @@
 
     <PreferenceCategory android:title="@string/settings_site_permissions">
         <Preference
-            android:icon="@drawable/ic_settings_globe"
+            android:icon="@drawable/ic_insert"
             android:key="add_site"
             android:title="@string/site_permission_add_site" />
         <Preference
-            android:icon="@drawable/ic_settings_globe"
+            android:icon="@drawable/ic_folder"
             android:key="all_sites"
             android:summary="@string/site_permission_no_saved_sites"
             android:title="@string/site_permission_all_sites" />
@@ -21,7 +21,7 @@
     <PreferenceCategory android:title="@string/site_permission_standard">
         <SwitchPreferenceCompat
             android:defaultValue="false"
-            android:icon="@drawable/ic_permission_location"
+            android:icon="@drawable/ic_settings_location_off"
             android:key="location_master"
             android:title="@string/site_permission_global_location"
             android:summary="@string/site_permission_global_location_summary" />

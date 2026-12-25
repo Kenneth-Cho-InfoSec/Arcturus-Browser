@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- System-night splash: dark background + dark post-splash theme instead of the Light defaults. -->
+<resources>
+    <style name="Theme.Arcturus.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/md3_dark_surface</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.DarkTheme</item>
+    </style>
+</resources>

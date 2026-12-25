@@ -8,19 +8,19 @@
             android:summary="@string/settings_accessibility_text_size_summary"
             android:title="@string/title_text_size" />
         <Preference
-            android:icon="@drawable/ic_action_invert"
+            android:icon="@drawable/ic_page_tools"
             android:key="accessibility_rendering_mode"
             android:summary="@string/settings_accessibility_rendering_summary"
             android:title="@string/rendering_mode" />
         <SwitchPreferenceCompat
             android:defaultValue="false"
-            android:icon="@drawable/ic_settings_text"
+            android:icon="@drawable/ic_favicon_article"
             android:key="accessibility_text_reflow"
             android:summary="@string/settings_accessibility_reflow_summary"
             android:title="@string/reflow" />
         <SwitchPreferenceCompat
             android:defaultValue="true"
-            android:icon="@drawable/ic_action_desktop"
+            android:icon="@drawable/ic_webpage"
             android:key="accessibility_wide_viewport"
             android:summary="@string/settings_accessibility_wide_viewport_summary"
             android:title="@string/wideViewPort" />
@@ -32,25 +32,25 @@
             android:title="@string/settings_accessibility_allow_zoom" />
         <SwitchPreferenceCompat
             android:defaultValue="true"
-            android:icon="@drawable/ic_action_desktop"
+            android:icon="@drawable/ic_settings_overview"
             android:key="accessibility_overview_mode"
             android:summary="@string/settings_accessibility_overview_summary"
             android:title="@string/overViewMode" />
         <SwitchPreferenceCompat
             android:defaultValue="false"
-            android:icon="@drawable/ic_action_expand"
+            android:icon="@drawable/ic_settings_motion_pause"
             android:key="accessibility_reduced_motion"
             android:summary="@string/settings_accessibility_reduced_motion_summary"
             android:title="@string/settings_accessibility_reduced_motion" />
         <SwitchPreferenceCompat
             android:defaultValue="false"
-            android:icon="@drawable/ic_action_expand"
+            android:icon="@drawable/ic_settings_touch_target"
             android:key="accessibility_large_targets"
             android:summary="@string/settings_accessibility_large_targets_summary"
             android:title="@string/settings_accessibility_large_targets" />
         <SwitchPreferenceCompat
             android:defaultValue="true"
-            android:icon="@drawable/ic_action_settings"
+            android:icon="@drawable/ic_settings_megaphone"
             android:key="accessibility_announcements"
             android:summary="@string/settings_accessibility_announcements_summary"
             android:title="@string/settings_accessibility_announcements" />

@@ -84,6 +84,7 @@ class UserScriptsSettingsFragment : AbstractSettingsFragment() {
         scripts.forEach { script ->
             category.addPreference(androidx.preference.SwitchPreferenceCompat(requireContext()).apply {
                 key = "userscript_enabled_${script.id}"
+                icon = androidx.core.content.ContextCompat.getDrawable(requireContext(), R.drawable.ic_permission_code)
                 title = script.metadata.name
                 summary = getString(
                     R.string.userscripts_script_summary,
@@ -99,11 +100,13 @@ class UserScriptsSettingsFragment : AbstractSettingsFragment() {
                 }
             })
             category.addPreference(Preference(requireContext()).apply {
+                icon = androidx.core.content.ContextCompat.getDrawable(requireContext(), R.drawable.ic_action_edit)
                 title = getString(R.string.userscripts_edit)
                 summary = script.metadata.description.takeIf(String::isNotBlank)
                 setOnPreferenceClickListener { launchEditor(script.id); true }
             })
             category.addPreference(Preference(requireContext()).apply {
+                icon = androidx.core.content.ContextCompat.getDrawable(requireContext(), R.drawable.ic_action_delete)
                 title = getString(R.string.userscripts_delete)
                 setOnPreferenceClickListener { confirmDelete(script); true }
             })
@@ -118,6 +121,7 @@ class UserScriptsSettingsFragment : AbstractSettingsFragment() {
             val existing = UserScriptStudioCatalog.findInstalled(template, installed)
             studioCategory.addPreference(androidx.preference.SwitchPreferenceCompat(requireContext()).apply {
                 key = "studio_template_${template.id}"
+                icon = androidx.core.content.ContextCompat.getDrawable(requireContext(), R.drawable.ic_permission_code)
                 title = getString(template.titleRes)
                 summary = getString(template.summaryRes)
                 isChecked = existing?.enabled == true

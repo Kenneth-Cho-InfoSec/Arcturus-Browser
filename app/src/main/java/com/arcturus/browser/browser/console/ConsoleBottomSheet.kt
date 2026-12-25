@@ -8,6 +8,7 @@ import android.view.inputmethod.EditorInfo
 import android.widget.Toast
 import androidx.core.view.isVisible
 import com.google.android.material.bottomsheet.BottomSheetBehavior
+import com.arcturus.browser.utils.MotionPolicy
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.google.android.material.chip.Chip
@@ -85,6 +86,12 @@ class ConsoleBottomSheet : BottomSheetDialogFragment() {
         (dialog as? BottomSheetDialog)?.behavior?.let { behavior ->
             behavior.peekHeight = (resources.displayMetrics.heightPixels * 0.55).toInt()
             behavior.state = BottomSheetBehavior.STATE_COLLAPSED
+            // Reduced motion: no slide travel, sheet appears in place (Agora parity).
+            if (MotionPolicy.isReduceMotion(requireContext())) {
+                behavior.isDraggable = false
+                behavior.skipCollapsed = true
+                dialog?.window?.setWindowAnimations(0)
+            }
         }
     }
 

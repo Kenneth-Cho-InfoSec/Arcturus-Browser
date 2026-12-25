@@ -7,7 +7,7 @@
             android:title="@string/settings_audio_effects" />
         <SwitchPreferenceCompat
             android:defaultValue="true"
-            android:icon="@drawable/ic_settings_audio"
+            android:icon="@drawable/ic_music_note"
             android:key="background_media_playback"
             android:summary="@string/settings_background_media_summary"
             android:title="@string/settings_background_media" />

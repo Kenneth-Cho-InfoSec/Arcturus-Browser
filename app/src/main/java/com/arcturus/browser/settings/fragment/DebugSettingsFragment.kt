@@ -58,6 +58,14 @@ class DebugSettingsFragment : AbstractSettingsFragment() {
             onCheckChange = { developerPreferences.elementsHtmlBeautify = it },
         )
         togglePreference(
+            preference = PARTICLE_TAB_VANISH,
+            isChecked = developerPreferences.particleTabVanishEnabled,
+            onCheckChange = { change ->
+                developerPreferences.particleTabVanishEnabled = change
+                activity?.snackbar(R.string.debug_particle_tab_vanish_applies_to_new_tabs)
+            },
+        )
+        togglePreference(
             preference = LEAK_CANARY,
             isChecked = developerPreferences.useLeakCanary,
             onCheckChange = { change ->
@@ -94,5 +102,6 @@ class DebugSettingsFragment : AbstractSettingsFragment() {
         private const val FORCE_SAME_ENGINE = "force_same_engine"
         private const val ELEMENTS_HTML_BEAUTIFY = "elements_html_beautify"
         private const val LEAK_CANARY = "leak_canary_enabled"
+        private const val PARTICLE_TAB_VANISH = "particle_tab_vanish"
     }
 }

@@ -3,7 +3,7 @@
     <PreferenceCategory android:title="@string/settings_advanced">
         <SwitchPreferenceCompat
             android:defaultValue="true"
-            android:icon="@drawable/ic_settings_shield"
+            android:icon="@drawable/ic_settings_financial"
             android:key="cb_block_ads"
             android:title="@string/block_ads"/>
         <SwitchPreferenceCompat
@@ -20,7 +20,7 @@
             android:title="@string/filter_lists_auto_update"/>
         <SwitchPreferenceCompat
             android:defaultValue="true"
-            android:icon="@drawable/ic_action_refresh"
+            android:icon="@drawable/ic_settings_wifi_only"
             android:key="cb_filter_wifi_only"
             android:summary="@string/filter_lists_wifi_only_summary"
             android:title="@string/filter_lists_wifi_only"/>
@@ -32,31 +32,31 @@
             android:title="@string/cosmetic_filters"/>
         <SwitchPreferenceCompat
             android:defaultValue="true"
-            android:icon="@drawable/ic_settings_text"
+            android:icon="@drawable/ic_settings_image_off"
             android:key="cb_block_gif"
             android:summary="@string/block_gif_summary"
             android:title="@string/block_gif"/>
         <Preference
-            android:icon="@drawable/ic_settings_shield"
+            android:icon="@drawable/ic_favicon_web_asset"
             android:key="preference_adblock_allowlist"
             android:summary="@string/adblock_allowlist_summary"
             android:title="@string/adblock_allowlist_title"/>
         <Preference
-            android:icon="@drawable/ic_settings_text"
+            android:icon="@drawable/ic_settings_filter_list"
             android:key="custom_filters"
             android:summary="@string/custom_filters_summary"
             android:title="@string/custom_filters"/>
         <Preference
-            android:icon="@drawable/ic_action_plus"
+            android:icon="@drawable/ic_action_book"
             android:key="preference_filter_lists"
             android:title="@string/filter_lists"/>
         <Preference
-            android:icon="@drawable/ic_settings_globe"
+            android:icon="@drawable/ic_settings_hosts_source"
             android:key="preference_hosts_source"
             android:summary="@string/block_source_default"
             android:title="@string/block_ad_source"/>
         <Preference
-            android:icon="@drawable/ic_action_refresh"
+            android:icon="@drawable/ic_settings_hosts_source"
             android:key="preference_hosts_refresh_force"
             android:summary="@string/block_ad_remote_refresh_frequency_description"
             android:title="@string/block_ad_refresh_now"/>

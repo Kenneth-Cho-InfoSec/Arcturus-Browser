@@ -24,6 +24,7 @@ class UserPreferencesTest {
 
         val first = newPreferences()
         assertThat(first.postTabModeEnabled).isTrue()
+        assertThat(first.postTabPeekEnabled).isFalse() // Peek is off until explicitly enabled
         first.postTabModeEnabled = false
         first.postTabPeekEnabled = false
 

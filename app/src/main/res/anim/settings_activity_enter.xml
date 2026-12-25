@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Agora-style Settings launch: activity content enters from 25% width at scale 0.92, fading in. -->
+<set xmlns:android="http://schemas.android.com/apk/res/android">
+    <translate
+        android:duration="350"
+        android:fromXDelta="25%p"
+        android:interpolator="@anim/bezier_decelerate"
+        android:toXDelta="0%p" />
+    <scale
+        android:duration="350"
+        android:fromXScale="0.92"
+        android:fromYScale="0.92"
+        android:interpolator="@anim/bezier_decelerate"
+        android:pivotX="50%p"
+        android:pivotY="50%p"
+        android:toXScale="1.0"
+        android:toYScale="1.0" />
+    <alpha
+        android:duration="300"
+        android:fromAlpha="0.0"
+        android:interpolator="@anim/bezier_decelerate"
+        android:toAlpha="1.0" />
+</set>

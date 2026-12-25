@@ -15,6 +15,7 @@ import com.arcturus.browser.browser.tab.view.BackgroundDrawable
 import com.arcturus.browser.browser.ui.TabDrawerLayoutMode
 import com.arcturus.browser.browser.ui.UiDensity
 import com.arcturus.browser.extensions.desaturate
+import com.arcturus.browser.utils.LabelCrossfade
 import com.arcturus.browser.extensions.inflater
 import com.arcturus.browser.utils.ThemeUtils
 import java.io.File
@@ -36,6 +37,7 @@ class DrawerTabRecyclerViewAdapter(
     var showListEngineBadge: Boolean = false
     var showRichCardStatusChips: Boolean = true
     var trailsEnabled: Boolean = true
+    var userPreferences: com.arcturus.browser.preference.UserPreferences? = null
 
     override fun getItemViewType(position: Int): Int = layoutMode.ordinal
 
@@ -64,7 +66,7 @@ class DrawerTabRecyclerViewAdapter(
             if (tab.isHibernated) append("💤 ")
             if (tab.isMuted) append("🔇 ")
         }
-        holder.txtTitle.text = "$prefix${tab.title}"
+        LabelCrossfade.apply(holder.txtTitle, "$prefix${tab.title}", userPreferences)
         if (trailsEnabled && layoutMode != TabDrawerLayoutMode.PREVIEW_GRID) {
             val indentPx = (tab.trailDepth.coerceIn(0, 3) * 14 * holder.itemView.resources.displayMetrics.density).toInt()
             holder.layout.updateLayoutParams<ViewGroup.MarginLayoutParams> {

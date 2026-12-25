@@ -18,6 +18,9 @@ class DeveloperPreferences @Inject constructor(
 
     var useLeakCanary by preferences.booleanPreference(LEAK_CANARY, false)
 
+    /** Experimental dissolve-into-particles animation when a tab is closed. */
+    var particleTabVanishEnabled by preferences.booleanPreference(PARTICLE_TAB_VANISH, false)
+
     /**
      * Runs an off-screen WebView beside Antares so debug builds can compare the semantic target
      * under a tap before forwarding it to the experimental engine.
@@ -32,5 +35,6 @@ class DeveloperPreferences @Inject constructor(
 }
 
 private const val LEAK_CANARY = "leakCanary"
+private const val PARTICLE_TAB_VANISH = "particleTabVanish"
 private const val ANTARES_COORDINATE_BRIDGE = "antaresCoordinateBridge"
 private const val ELEMENTS_HTML_BEAUTIFY = "elementsHtmlBeautify"

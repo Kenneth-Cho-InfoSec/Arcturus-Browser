@@ -3,28 +3,28 @@
 
     <PreferenceCategory android:title="@string/settings_general">
         <Preference
-            android:icon="@drawable/ic_settings_text"
+            android:icon="@drawable/ic_webpage"
             android:key="app_language"
             android:title="@string/settings_language"
             android:summary="@string/settings_language_summary" />
         <Preference
-            android:icon="@drawable/ic_settings_download"
+            android:icon="@drawable/ic_insert"
             android:key="custom_language_xml"
             android:title="@string/settings_custom_language"
             android:summary="@string/settings_custom_language_summary" />
         <SwitchPreferenceCompat
             android:defaultValue="false"
-            android:icon="@drawable/ic_action_desktop"
+            android:icon="@drawable/ic_settings_image_off"
             android:key="cb_images"
             android:title="@string/block"/>
         <SwitchPreferenceCompat
             android:defaultValue="false"
-            android:icon="@drawable/ic_settings_download"
+            android:icon="@drawable/ic_settings_data_saver"
             android:key="savedata"
             android:title="@string/save_data" />
         <SwitchPreferenceCompat
             android:defaultValue="true"
-            android:icon="@drawable/ic_settings_globe"
+            android:icon="@drawable/ic_settings_javascript"
             android:key="cb_javascript"
             android:title="@string/java"/>
         <SwitchPreferenceCompat
@@ -37,12 +37,12 @@
             android:key="proxy"
             android:title="@string/http_proxy"/>
         <Preference
-            android:icon="@drawable/ic_settings_text"
+            android:icon="@drawable/ic_favicon_web_asset"
             android:key="agent"
             android:title="@string/display_as"/>
         <SwitchPreferenceCompat
             android:defaultValue="true"
-            android:icon="@drawable/ic_settings_globe"
+            android:icon="@drawable/ic_settings_chrompatibility"
             android:key="chrompatibility_mode"
             android:summary="@string/chrompatibility_mode_summary"
             android:title="@string/chrompatibility_mode" />
@@ -52,17 +52,17 @@
             android:title="@string/download"/>
         <SwitchPreferenceCompat
             android:defaultValue="false"
-            android:icon="@drawable/ic_settings_download"
+            android:icon="@drawable/ic_settings_downloads_engine"
             android:key="custom_download_manager_enabled"
             android:title="@string/custom_download_manager_enabled"
             android:summary="@string/custom_download_manager_enabled_summary" />
         <Preference
-            android:icon="@drawable/ic_settings_download"
+            android:icon="@drawable/ic_favicon_web_asset"
             android:key="custom_download_manager"
             android:title="@string/custom_download_manager" />
         <SwitchPreferenceCompat
             android:defaultValue="true"
-            android:icon="@drawable/ic_settings_download"
+            android:icon="@drawable/ic_action_screenshot"
             android:key="save_images_as_jpeg"
             android:title="@string/save_images_as_jpeg"
             android:summary="@string/save_images_as_jpeg_summary" />
@@ -71,11 +71,11 @@
             android:key="home"
             android:title="@string/home"/>
         <Preference
-            android:icon="@drawable/ic_settings_globe"
+            android:icon="@drawable/ic_search"
             android:key="search"
             android:title="@string/search"/>
         <Preference
-            android:icon="@drawable/ic_settings_help"
+            android:icon="@drawable/ic_settings_search_suggestions"
             android:key="suggestions_choice"
             android:title="@string/search_suggestions"/>
     </PreferenceCategory>

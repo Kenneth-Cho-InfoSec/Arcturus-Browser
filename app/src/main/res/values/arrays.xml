@@ -48,6 +48,22 @@
         <item>url_desc</item>
     </string-array>
 
+    <string-array name="malware_definition_source_values">
+        <item>bundled</item>
+        <item>stevenblack_base</item>
+        <item>stevenblack_minimal</item>
+        <item>uasassets_badware</item>
+        <item>phishing_army</item>
+    </string-array>
+
+    <string-array name="malware_definition_source_labels">
+        <item>@string/malware_definition_source_bundled</item>
+        <item>@string/malware_definition_source_stevenblack_base</item>
+        <item>@string/malware_definition_source_stevenblack_minimal</item>
+        <item>@string/malware_definition_source_uasassets_badware</item>
+        <item>@string/malware_definition_source_phishing_army</item>
+    </string-array>
+
     <string-array name="bookmark_sort_order_labels">
         <item>@string/bookmark_sort_manual</item>
         <item>@string/bookmark_sort_title_asc</item>

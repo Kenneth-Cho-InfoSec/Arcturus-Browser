@@ -7,6 +7,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.arcturus.browser.BuildConfig
 import com.arcturus.browser.R
 import com.arcturus.browser.preference.UserPreferences
+import com.arcturus.browser.extensions.highlightButton
 import com.arcturus.browser.utils.openUrlInOwnBrowser
 
 class ReleaseUpdateCoordinator(
@@ -47,12 +48,53 @@ class ReleaseUpdateCoordinator(
     }
 
     private fun showReleaseNotes(activity: AppCompatActivity, release: ReleaseInfo) {
+        val body = release.body.ifBlank { activity.getString(R.string.release_notes_unavailable) }
+        val density = activity.resources.displayMetrics.density
+        val content = android.widget.LinearLayout(activity).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+        }
+        // Banner sits below the "What's new" title and above the notes body.
+        content.addView(com.google.android.material.imageview.ShapeableImageView(activity).apply {
+            setImageResource(R.drawable.release_notes_banner)
+            adjustViewBounds = true
+            scaleType = android.widget.ImageView.ScaleType.FIT_CENTER
+            contentDescription = null
+            shapeAppearanceModel = com.google.android.material.shape.ShapeAppearanceModel.builder()
+                .setAllCornerSizes(12 * density)
+                .build()
+        }, android.widget.LinearLayout.LayoutParams(
+            android.widget.LinearLayout.LayoutParams.MATCH_PARENT,
+            android.widget.LinearLayout.LayoutParams.WRAP_CONTENT,
+        ).apply {
+            val margin = (16 * density).toInt()
+            setMargins(margin, margin, margin, 0)
+        })
+        content.addView(android.widget.TextView(activity).apply {
+            setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyMedium)
+            text = com.arcturus.browser.utils.MarkdownRenderer.render(activity, body)
+            // Spans from Markdown need a movement method before links respond to taps.
+            movementMethod = android.text.method.LinkMovementMethod.getInstance()
+            setTextColor(
+                com.google.android.material.color.MaterialColors.getColor(
+                    this,
+                    com.google.android.material.R.attr.colorOnSurfaceVariant,
+                    android.graphics.Color.GRAY,
+                ),
+            )
+            val padding = (16 * density).toInt()
+            setPadding(padding, padding, padding, 0)
+        })
         val dialog = MaterialAlertDialogBuilder(activity)
             .setTitle(activity.getString(R.string.release_notes_title, release.tagName))
-            .setMessage(release.body.ifBlank { activity.getString(R.string.release_notes_unavailable) })
+            .setView(content)
             .setNeutralButton(R.string.release_notes_view_online) { _, _ -> openReleasePage(release) }
             .setPositiveButton(R.string.action_done, null)
             .create()
+        // Done is the primary action: render it as a filled button instead of a text button.
+        dialog.setOnShowListener { shown ->
+            (shown as? androidx.appcompat.app.AlertDialog)
+                ?.highlightButton(android.app.AlertDialog.BUTTON_POSITIVE)
+        }
         dialog.setOnDismissListener {
             preferences.releaseNotesShownVersion = release.tagName
             preferences.lastAcknowledgedAppVersion = BuildConfig.VERSION_NAME

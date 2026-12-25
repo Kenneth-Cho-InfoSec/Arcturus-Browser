@@ -1,6 +1,7 @@
 package com.arcturus.browser.browser
 
 import com.arcturus.browser.R
+import com.arcturus.browser.BuildConfig
 import com.arcturus.browser.ThemableBrowserActivity
 import com.arcturus.browser.browser.bookmark.BookmarkRecyclerViewAdapter
 import com.arcturus.browser.browser.color.ColorAnimator
@@ -52,6 +53,7 @@ import com.arcturus.browser.dialog.DialogItem
 import com.arcturus.browser.dialog.ArcturusDialogBuilder
 import com.arcturus.browser.extensions.color
 import com.arcturus.browser.extensions.drawable
+import com.arcturus.browser.extensions.highlightButton
 import com.arcturus.browser.extensions.resizeAndShow
 import com.arcturus.browser.extensions.snackbar
 import com.arcturus.browser.extensions.tint
@@ -77,6 +79,8 @@ import com.arcturus.browser.adblock.custom.CustomFilterSource
 import com.arcturus.browser.adblock.custom.ElementPickerController
 import com.arcturus.browser.browser.tab.TabSpace
 import com.arcturus.browser.browser.tab.TabSpacesStore
+import com.arcturus.browser.browser.tab.ParticleVanishItemAnimator
+import com.arcturus.browser.utils.MotionPolicy
 import com.arcturus.browser.browser.ui.ChromeSurfaceStyle
 import com.arcturus.browser.browser.ui.GestureAction
 import com.arcturus.browser.browser.ui.SiteShieldDialog
@@ -219,6 +223,7 @@ abstract class BrowserActivity : ThemableBrowserActivity(), BrowserContract.View
     private var customViewHidSystemUi = false
     private var immersiveFullscreen = false
     private var browserMenuPopup: PopupWindow? = null
+    private var spacesDialog: android.app.Dialog? = null
     private var bookmarkQuery = ""
     private var currentBookmarks: List<Bookmark> = emptyList()
     private var bookmarkTouchHelper: ItemTouchHelper? = null
@@ -254,6 +259,7 @@ abstract class BrowserActivity : ThemableBrowserActivity(), BrowserContract.View
     @Inject internal lateinit var presenter: BrowserPresenter
     @Inject internal lateinit var imageLoader: ImageLoader
     @Inject internal lateinit var themeProvider: ThemeProvider
+    @Inject internal lateinit var developerPreferences: com.arcturus.browser.preference.DeveloperPreferences
     @Inject internal lateinit var uiConfiguration: UiConfiguration
     @Inject internal lateinit var intentExtractor: IntentExtractor
     @Inject internal lateinit var downloadPermissionsHelper: DownloadPermissionsHelper
@@ -538,10 +544,11 @@ abstract class BrowserActivity : ThemableBrowserActivity(), BrowserContract.View
                 accentColor = spaceAccent,
                 strokeWidthPx = 1.dp,
             )
+            // Side drawers are square and run to the screen edge, so ignore the chrome radius.
             binding.tabDrawer.background = createStyledChromeBackground(
                 baseFillColor = fillColor,
                 baseStrokeColor = strokeColor,
-                cornerRadiusPx = radiusPx,
+                cornerRadiusPx = 0f,
                 surfaceStyle = style,
                 opacityPercent = opacity,
                 accentColor = spaceAccent,
@@ -550,7 +557,7 @@ abstract class BrowserActivity : ThemableBrowserActivity(), BrowserContract.View
             binding.bookmarkDrawer.background = createStyledChromeBackground(
                 baseFillColor = fillColor,
                 baseStrokeColor = strokeColor,
-                cornerRadiusPx = radiusPx,
+                cornerRadiusPx = 0f,
                 surfaceStyle = style,
                 opacityPercent = opacity,
                 accentColor = spaceAccent,
@@ -559,8 +566,8 @@ abstract class BrowserActivity : ThemableBrowserActivity(), BrowserContract.View
         } else {
             binding.toolbarLayout.setBackgroundResource(R.drawable.arcturus_rail_background)
             binding.addressRail?.setBackgroundResource(R.drawable.arcturus_address_rail_background)
-            binding.tabDrawer.setBackgroundResource(R.drawable.browser_sheet_background)
-            binding.bookmarkDrawer.setBackgroundResource(R.drawable.browser_sheet_background)
+            binding.tabDrawer.setBackgroundResource(R.drawable.browser_sheet_background_flat)
+            binding.bookmarkDrawer.setBackgroundResource(R.drawable.browser_sheet_background_flat)
         }
     }
 
@@ -594,10 +601,50 @@ abstract class BrowserActivity : ThemableBrowserActivity(), BrowserContract.View
         }
     }
 
+    /**
+     * Rows dissolve into particles when removed (tab closed, close-all, a space's tabs
+     * disappearing, bookmark deleted), matching the particle_vanish_button prototype.
+     * Experimental: debug builds only, opt-in from Debug settings; reduced motion opts out.
+     */
+    private fun installTabVanishAnimator(list: RecyclerView) {
+        // Experimental: debug builds only, opt-in from Debug settings.
+        if (!BuildConfig.DEBUG || !developerPreferences.particleTabVanishEnabled) return
+        list.itemAnimator = ParticleVanishItemAnimator(
+            recyclerView = list,
+            accentColor = { themeProvider.color(R.attr.colorAccent) },
+            textColor = { themeProvider.color(R.attr.colorOnSurface) },
+            reducedMotion = { MotionPolicy.isReduceMotion(this, userPreferences) },
+        )
+    }
+
+    /**
+     * Square side panels should reach the very bottom of the screen. The DrawerLayout
+     * consumes the navigation-bar inset as padding, so cancel it with a negative bottom
+     * margin and give the same amount back as drawer padding so content stays tappable.
+     */
+    private fun applyDrawerBottomInset() {
+        if (!::binding.isInitialized) return
+        val inset = ViewCompat.getRootWindowInsets(binding.drawerLayout)
+            ?.getInsets(WindowInsetsCompat.Type.navigationBars())?.bottom ?: 0
+        listOf(binding.tabDrawer, binding.bookmarkDrawer).forEach { drawer ->
+            (drawer.layoutParams as? android.view.ViewGroup.MarginLayoutParams)?.let { params ->
+                params.bottomMargin = -inset
+                drawer.layoutParams = params
+            }
+            drawer.setPadding(
+                drawer.paddingLeft,
+                drawer.paddingTop,
+                drawer.paddingRight,
+                drawer.paddingBottom + inset,
+            )
+        }
+    }
+
     private fun applyTabDrawerLayoutMode() {
         if (!::binding.isInitialized) return
         val drawerAdapter = tabsAdapter as? DrawerTabRecyclerViewAdapter ?: return
         val mode = userPreferences.tabDrawerLayoutMode
+        drawerAdapter.userPreferences = userPreferences
         drawerAdapter.layoutMode = mode
         drawerAdapter.density = userPreferences.uiDensity
         drawerAdapter.showEngineBadges = userPreferences.showTabEngineBadges
@@ -1221,6 +1268,7 @@ abstract class BrowserActivity : ThemableBrowserActivity(), BrowserContract.View
         )
         systemBarsController.apply()
         setSupportActionBar(binding.toolbar)
+        binding.drawerLayout.post { applyDrawerBottomInset() }
 
         val bottomTabsBinding = if (binding.browserLayoutContainer != null) {
             BrowserBottomTabsBinding.inflate(layoutInflater)
@@ -1256,6 +1304,7 @@ abstract class BrowserActivity : ThemableBrowserActivity(), BrowserContract.View
             binding.desktopTabsList.adapter = tabsAdapter
             binding.desktopTabsList.layoutManager =
                 LinearLayoutManager(this, RecyclerView.HORIZONTAL, false)
+            installTabVanishAnimator(binding.desktopTabsList)
             (binding.desktopTabsList.itemAnimator as? SimpleItemAnimator)
                 ?.supportsChangeAnimations = false
             binding.drawerTabsList.isVisible = false
@@ -1277,6 +1326,7 @@ abstract class BrowserActivity : ThemableBrowserActivity(), BrowserContract.View
             }
             binding.drawerTabsList.adapter = tabsAdapter
             applyTabDrawerLayoutMode()
+            installTabVanishAnimator(binding.drawerTabsList)
             (binding.drawerTabsList.itemAnimator as? SimpleItemAnimator)
                 ?.supportsChangeAnimations = false
             binding.desktopTabsList.isVisible = false
@@ -1313,6 +1363,7 @@ abstract class BrowserActivity : ThemableBrowserActivity(), BrowserContract.View
         bookmarksAdapter.onStartDrag = { holder -> bookmarkTouchHelper?.startDrag(holder) }
         binding.bookmarkListView.adapter = bookmarksAdapter
         binding.bookmarkListView.layoutManager = LinearLayoutManager(this)
+        installTabVanishAnimator(binding.bookmarkListView)
         attachBookmarkReorderHelper()
         binding.bookmarkSearch.doOnTextChanged { s, _, _, _ ->
             bookmarkQuery = s?.toString().orEmpty()
@@ -1849,7 +1900,7 @@ abstract class BrowserActivity : ThemableBrowserActivity(), BrowserContract.View
             WebViewCompat.getCurrentWebViewPackage(this) != null
         }.getOrDefault(false)
         if (providerAvailable) return true
-        android.app.AlertDialog.Builder(this)
+        MaterialAlertDialogBuilder(this)
             .setTitle(R.string.webview_provider_missing_title)
             .setMessage(R.string.webview_provider_missing_message)
             .setCancelable(false)
@@ -3387,7 +3438,11 @@ abstract class BrowserActivity : ThemableBrowserActivity(), BrowserContract.View
     override fun showTabSpacesDialog() {
         val spaces = presenter.spaces()
         val activeId = presenter.activeSpace().id
-        val labels = spaces.map { space ->
+
+        // Each row switches space on tap; non-default spaces carry a trailing delete action.
+        // (Previously delete was only reachable via Manage on the active space.)
+        val rows = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        spaces.forEach { space ->
             val name = if (space.id == TabSpacesStore.DEFAULT_SPACE_ID) {
                 getString(R.string.tab_space_default_name)
             } else {
@@ -3399,27 +3454,85 @@ abstract class BrowserActivity : ThemableBrowserActivity(), BrowserContract.View
             }
             val count = presenter.tabCountInSpace(space.id)
             val active = if (space.id == activeId) " •" else ""
-            "$badge$name ($count)$active"
-        }.toTypedArray()
-
-        val builder = MaterialAlertDialogBuilder(this)
-            .setTitle(R.string.tab_spaces_title)
-            .setItems(labels) { _, which ->
-                val chosen = spaces[which]
-                if (chosen.id != activeId) {
-                    switchToSpaceWithOptionalLock(chosen)
+            val isActive = space.id == activeId
+            val accent = space.accent?.previewColor ?: themeProvider.color(R.attr.colorAccent)
+            val row = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = android.view.Gravity.CENTER_VERTICAL
+                // The dialog view already carries the 24dp title inset; rows add nothing so
+                // every label lines up with the "Tab Spaces" title.
+                setPadding(0, 4.dp, 0, 4.dp)
+                isClickable = true
+                isFocusable = true
+                setOnClickListener {
+                    spacesDialog?.dismiss()
+                    if (!isActive) switchToSpaceWithOptionalLock(space)
                 }
             }
+            row.addView(TextView(this).apply {
+                text = "$badge$name ($count)$active"
+                setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyLarge)
+                setPadding(0, 14.dp, 0, 14.dp)
+                if (isActive) {
+                    setTypeface(typeface, android.graphics.Typeface.BOLD)
+                    setTextColor(accent)
+                }
+            }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+            if (space.id != TabSpacesStore.DEFAULT_SPACE_ID) {
+                row.addView(ImageButton(this, null, 0, com.google.android.material.R.style.Widget_Material3_Button_IconButton).apply {
+                    setImageResource(R.drawable.ic_action_delete)
+                    contentDescription = getString(R.string.tab_space_delete_action, space.name)
+                    setOnClickListener { confirmDeleteSpace(space) }
+                })
+            }
+            rows.addView(row)
+        }
+
+        val description = TextView(this).apply {
+            setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyMedium)
+            setTextColor(themeProvider.color(R.attr.colorOnSurfaceVariant))
+            text = getString(R.string.tab_spaces_description)
+            setPadding(0, 0, 0, 8.dp)
+        }
+        val container = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            addView(description)
+            addView(rows)
+        }
+
+        val dialog = MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.tab_spaces_title)
+            .setViewWithDialogMargins(androidx.core.widget.NestedScrollView(this).apply {
+                isFillViewport = false
+                addView(container)
+            })
             .setPositiveButton(R.string.tab_space_new) { _, _ ->
                 showCreateSpaceDialog()
             }
             .setNegativeButton(R.string.action_cancel, null)
-        spaces.find { it.id == activeId }?.let { active ->
-            builder.setNeutralButton(R.string.tab_space_manage) { _, _ ->
-                showManageSpaceDialog(active)
-            }
+            .create()
+        dialog.setOnShowListener { shown ->
+            // New Space is the main action; Cancel stays a plain text button.
+            (shown as? androidx.appcompat.app.AlertDialog)
+                ?.highlightButton(android.app.AlertDialog.BUTTON_POSITIVE)
         }
-        builder.resizeAndShow()
+        dialog.show()
+        BrowserDialog.setDialogSize(this, dialog)
+        spacesDialog = dialog
+    }
+
+    private fun confirmDeleteSpace(space: TabSpace) {
+        spacesDialog?.dismiss()
+        MaterialAlertDialogBuilder(this)
+            .setTitle(getString(R.string.tab_space_delete_title, space.name))
+            .setMessage(R.string.tab_space_delete_message)
+            .setPositiveButton(R.string.action_delete) { _, _ ->
+                presenter.onDeleteSpace(space.id)
+                updateSpaceChip()
+                showTabSpacesDialog()
+            }
+            .setNegativeButton(R.string.action_cancel, null)
+            .resizeAndShow()
     }
 
     private fun switchToSpaceWithOptionalLock(space: TabSpace) {

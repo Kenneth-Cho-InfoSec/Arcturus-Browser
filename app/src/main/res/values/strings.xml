@@ -106,6 +106,30 @@
     <string name="userscripts_source">Userscript source</string>
     <string name="userscripts_editor_new_title">New userscript</string>
     <string name="userscripts_editor_title">Edit userscript</string>
+    <string name="userscripts_find">Find</string>
+    <string name="userscripts_replace">Replace</string>
+    <string name="userscripts_replace_one">Replace</string>
+    <string name="userscripts_replace_all">Replace all</string>
+    <string name="userscripts_find_previous">Previous match</string>
+    <string name="userscripts_find_next">Next match</string>
+    <string name="userscripts_find_close">Close find bar</string>
+    <string name="userscripts_draft_title">Unsaved draft</string>
+    <string name="userscripts_draft_message">There are unsaved changes for this script. Restore them?</string>
+    <string name="userscripts_draft_restore">Restore</string>
+    <string name="userscripts_draft_discard">Discard</string>
+    <string name="userscripts_metadata_issues">%1$d metadata issue(s)</string>
+    <string name="userscripts_metadata_issue_title">Metadata issues</string>
+    <string name="userscripts_issue_missing_block">Missing // ==UserScript== metadata block</string>
+    <string name="userscripts_issue_missing_name">Missing @name</string>
+    <string name="userscripts_issue_no_match">No @match or @include rules</string>
+    <string name="userscripts_issue_invalid_match">Invalid @match pattern: %1$s</string>
+    <string name="userscripts_issue_invalid_include">Invalid @include pattern: %1$s</string>
+    <string name="userscripts_issue_duplicate">Duplicate metadata value: %1$s</string>
+    <string name="userscripts_issue_run_at">Unknown @run-at value: %1$s</string>
+    <string name="userscripts_issue_grant">Blank @grant value</string>
+    <string name="userscripts_test_match_hint">https://example.com/page</string>
+    <string name="userscripts_match_overall_yes">This URL matches the script.</string>
+    <string name="userscripts_match_overall_no">This URL does not match the script.</string>
     <string name="userscripts_source_size">Source size: %1$s KiB / %2$d KiB</string>
     <string name="userscripts_source_too_large">This userscript is larger than the 1 MiB limit.</string>
     <string name="userscripts_source_invalid">Add a valid metadata block with a name and at least one @match or @include rule.</string>
@@ -396,6 +420,8 @@
     <string name="release_notes_enabled_summary">Show the notes for the version you have just installed.</string>
     <string name="update_notifications_enabled">Notify me about newer versions</string>
     <string name="update_notifications_enabled_summary">Check for newer stable releases and offer an update.</string>
+    <string name="markdown_bullet">•</string>
+    <string name="markdown_horizontal_rule">────────</string>
     <string name="release_notes_title">What’s new in %1$s</string>
     <string name="release_notes_unavailable">Release notes are not available for this version.</string>
     <string name="release_notes_view_online">View full release notes</string>
@@ -553,6 +579,13 @@
     <string name="malware_definitions_auto_update_summary">Check weekly. The on-device database is limited to 10 MB.</string>
     <string name="malware_definitions_source">Definitions and attribution</string>
     <string name="malware_definitions_source_summary">SHA-256 Bloom-filter data maintained by the Hypatia Databases project.</string>
+    <string name="malware_definition_source">Malware definitions source</string>
+    <string name="malware_definition_source_message">Domain definitions are downloaded on demand and cached on this device. If a download fails, the previously cached definitions are kept. The bundled lists in the app remain available as a fallback.</string>
+    <string name="malware_definition_source_bundled">Bundled in the app</string>
+    <string name="malware_definition_source_stevenblack_base">StevenBlack hosts base list - downloaded, about 2.8 MB</string>
+    <string name="malware_definition_source_stevenblack_minimal">StevenBlack hosts fakenews-only list - downloaded, about 60 KB</string>
+    <string name="malware_definition_source_uasassets_badware">uAssets badware list - downloaded on demand, about 268 KB</string>
+    <string name="malware_definition_source_phishing_army">Phishing Army blocklist - downloaded on demand, about 3.3 MB</string>
     <string name="virus_total_optional">VirusTotal (optional)</string>
     <string name="virus_total_cloud_enabled">Use VirusTotal as a second opinion</string>
     <string name="virus_total_cloud_enabled_summary">After the local check, query or upload eligible files using your API key. Off by default.</string>
@@ -624,6 +657,9 @@
     <string name="debug_title">Debug Settings</string>
     <string name="debug_elements_html_beautify">Beautify Elements HTML</string>
     <string name="debug_elements_html_beautify_summary">Indent and format HTML (including CSS/JS/PHP blocks) in Console+ Elements view</string>
+    <string name="debug_particle_tab_vanish">Particle tab vanish</string>
+    <string name="debug_particle_tab_vanish_summary">Experimental: a closed tab dissolves into particles before the list fills the gap.</string>
+    <string name="debug_particle_tab_vanish_applies_to_new_tabs">Applies to newly opened tab lists</string>
     <string name="debug_leak_canary">LeakCanary</string>
     <string name="app_restart">Please restart the app for the change to take effect.</string>
 
@@ -929,6 +965,9 @@
     <string name="tab_move_to_space">Move to Space</string>
     <string name="tab_space_default_name">Default</string>
     <string name="tab_space_manage">Manage Space</string>
+    <string name="tab_space_delete_action">Delete %1$s</string>
+    <string name="tab_space_delete_title">Delete %1$s?</string>
+    <string name="tab_space_delete_message">The space is removed. Its tabs move to the Default space; open tabs are not closed.</string>
     <string name="tab_space_name_hint">Space name</string>
     <string name="tab_space_new">New Space</string>
     <string name="tab_space_rename">Rename Space</string>
@@ -936,6 +975,7 @@
     <string name="tab_space_unlock_title">Unlock Space</string>
     <string name="tab_space_vault_lock">Require device lock to open</string>
     <string name="tab_spaces_title">Tab Spaces</string>
+    <string name="tab_spaces_description">Each space keeps its own tabs. Tap a space to switch, use + to create one, and the trash icon to delete it.</string>
     <string name="threat_guard_continue">Continue anyway</string>
     <string name="threat_guard_go_back">Go back</string>
     <string name="threat_guard_message_cleartext_exe">Insecure HTTP connection is attempting to load an executable file (%1$s). Continue only if you trust the server.</string>

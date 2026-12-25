@@ -13,6 +13,7 @@ import com.arcturus.browser.constant.DEFAULT_ENCODING
 import com.arcturus.browser.constant.SCHEME_HOMEPAGE
 import com.arcturus.browser.device.ScreenSize
 import com.arcturus.browser.html.homepage.HomepageSource
+import com.arcturus.browser.malware.MalwareDefinitionSource
 import com.arcturus.browser.posttab.PeekAction
 import com.arcturus.browser.posttab.PeekButtonOrder
 import com.arcturus.browser.posttab.PeekTapGestureMode
@@ -58,7 +59,7 @@ class UserPreferences @Inject constructor(
     var postTabModeEnabled by preferences.booleanPreference(POST_TAB_MODE_ENABLED, true)
 
     /** Open external detours in an 80%-height Peek Sheet instead of spawning tabs. */
-    var postTabPeekEnabled by preferences.booleanPreference(POST_TAB_PEEK_ENABLED, true)
+    var postTabPeekEnabled by preferences.booleanPreference(POST_TAB_PEEK_ENABLED, false)
 
     /** Limit automatic Peek Sheets to cross-origin/external link taps. */
     var postTabPeekExternalOnly by preferences.booleanPreference(POST_TAB_PEEK_EXTERNAL_ONLY, true)
@@ -192,6 +193,15 @@ class UserPreferences @Inject constructor(
         true
     )
 
+    /**
+     * Domain-definition source for the downloadable hosts snapshot: bundled
+     * assets by default, or an on-demand download (see [MalwareDefinitionSource]).
+     */
+    var malwareDefinitionSource by preferences.enumPreference(
+        MALWARE_DEFINITION_SOURCE,
+        MalwareDefinitionSource.BUNDLED
+    )
+
     /** Use VirusTotal as an optional cloud-based second opinion after the local scan. */
     var virusTotalCloudEnabled by preferences.booleanPreference(VIRUS_TOTAL_CLOUD_ENABLED, false)
 
@@ -225,7 +235,7 @@ class UserPreferences @Inject constructor(
     var homepageHtmlPath by preferences.nullableStringPreference(HOMEPAGE_HTML_PATH)
 
     /** Whether the built-in homepage motto is shown. */
-    var homepageMottoEnabled by preferences.booleanPreference(HOMEPAGE_MOTTO_ENABLED, true)
+    var homepageMottoEnabled by preferences.booleanPreference(HOMEPAGE_MOTTO_ENABLED, false)
 
     /** Text shown below the built-in homepage title. */
     var homepageMotto by preferences.stringPreference(HOMEPAGE_MOTTO, "Ex se sola veritas fluit")
@@ -742,6 +752,7 @@ private const val VIRUS_TOTAL_SCANNING = "virusTotalScanning"
 private const val VIRUS_TOTAL_SCAN_IMAGES = "virusTotalScanImages"
 private const val VIRUS_TOTAL_SCAN_VIDEOS = "virusTotalScanVideos"
 private const val MALWARE_DEFINITIONS_AUTO_UPDATE = "malwareDefinitionsAutoUpdate"
+private const val MALWARE_DEFINITION_SOURCE = "malwareDefinitionSource"
 private const val VIRUS_TOTAL_CLOUD_ENABLED = "virusTotalCloudEnabled"
 private const val FULL_SCREEN = "fullscreen"
 private const val HIDE_RAIL_IN_FULLSCREEN = "hideRailInFullscreen"

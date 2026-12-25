@@ -18,7 +18,7 @@ import android.util.Base64
 import android.webkit.CookieManager
 import android.webkit.MimeTypeMap
 import android.webkit.URLUtil
-import androidx.appcompat.app.AlertDialog
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.core.net.toUri
 import com.arcturus.browser.R
 import com.arcturus.browser.browser.di.MainScheduler
@@ -80,7 +80,7 @@ class DownloadHandler @Inject constructor(
             } else {
                 R.string.download_no_sdcard_dlg_msg
             }
-            val dialog = AlertDialog.Builder(context)
+            val dialog = MaterialAlertDialogBuilder(context)
                 .setTitle(title)
                 .setIcon(android.R.drawable.ic_dialog_alert)
                 .setMessage(message)

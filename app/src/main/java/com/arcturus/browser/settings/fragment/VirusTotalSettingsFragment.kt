@@ -13,9 +13,13 @@ import com.arcturus.browser.utils.openUrlInOwnBrowser
 import com.arcturus.browser.browser.di.MainScheduler
 import com.arcturus.browser.browser.di.NetworkScheduler
 import com.arcturus.browser.browser.di.injector
+import com.arcturus.browser.adblock.BloomFilterAdBlocker
+import com.arcturus.browser.adblock.snapshot.AdblockSnapshotManager
 import com.arcturus.browser.malware.LocalMalwareDatabase
+import com.arcturus.browser.malware.MalwareDefinitionSource
 import com.arcturus.browser.malware.MalwareDefinitionsInfo
 import com.arcturus.browser.preference.UserPreferences
+import kotlinx.coroutines.runBlocking
 import com.arcturus.browser.virustotal.VirusTotalCancellationSignal
 import com.arcturus.browser.virustotal.VirusTotalApiKeyStore
 import io.reactivex.rxjava3.core.Scheduler
@@ -29,6 +33,8 @@ class VirusTotalSettingsFragment : AbstractSettingsFragment() {
     @Inject lateinit var userPreferences: UserPreferences
     @Inject lateinit var apiKeyStore: VirusTotalApiKeyStore
     @Inject lateinit var localDatabase: LocalMalwareDatabase
+    @Inject lateinit var snapshotManager: AdblockSnapshotManager
+    @Inject lateinit var bloomFilterAdBlocker: BloomFilterAdBlocker
     @Inject @NetworkScheduler lateinit var networkScheduler: Scheduler
     @Inject @MainScheduler lateinit var mainScheduler: Scheduler
     private val disposables = CompositeDisposable()
@@ -75,9 +81,7 @@ class VirusTotalSettingsFragment : AbstractSettingsFragment() {
             preference = DEFINITIONS,
             onClick = ::updateDefinitions
         )
-        clickablePreference(DEFINITIONS_SOURCE) {
-            requireContext().openUrlInOwnBrowser(DEFINITIONS_SOURCE_URL)
-        }
+        bindDefinitionSourcePreference()
         clickablePreference(
             preference = API_KEY,
             summary = keySummary(),
@@ -95,13 +99,86 @@ class VirusTotalSettingsFragment : AbstractSettingsFragment() {
         super.onDestroy()
     }
 
+    private fun bindDefinitionSourcePreference() {
+        val preference = findPreference<Preference>(DEFINITIONS_SOURCE) ?: return
+        preference.summary = definitionSourceLabel(userPreferences.malwareDefinitionSource)
+        preference.setOnPreferenceClickListener {
+            val values = resources.getStringArray(R.array.malware_definition_source_values)
+            val labels = resources.getStringArray(R.array.malware_definition_source_labels)
+            val checked = values.indexOf(userPreferences.malwareDefinitionSource.apiId)
+            MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.malware_definition_source)
+                .setMessage(R.string.malware_definition_source_message)
+                .setSingleChoiceItems(labels, checked) { dialog, which ->
+                    val source = MalwareDefinitionSource.fromApiId(values[which])
+                    userPreferences.malwareDefinitionSource = source
+                    preference.summary = labels[which]
+                    dialog.dismiss()
+                    applyDefinitionSource(source)
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+            true
+        }
+    }
+
+    /** Download the chosen domain list now (bundled needs none) and reload the domain filter. */
+    private fun applyDefinitionSource(source: MalwareDefinitionSource) {
+        if (source == MalwareDefinitionSource.BUNDLED) {
+            bloomFilterAdBlocker.populateAdBlockerFromDataSource(true)
+            return
+        }
+        val preference = findPreference<Preference>(DEFINITIONS_SOURCE) ?: return
+        preference.isEnabled = false
+        disposables.add(
+            Single.fromCallable { runBlocking { snapshotManager.downloadMalwareDefinitions() } }
+                .subscribeOn(networkScheduler)
+                .observeOn(mainScheduler)
+                .subscribeBy(
+                    onSuccess = { installed ->
+                        preference.isEnabled = true
+                        bloomFilterAdBlocker.populateAdBlockerFromDataSource(true)
+                        if (!installed) showDefinitionsError()
+                    },
+                    onError = { error ->
+                        Log.e(TAG, "Unable to download malware definition source", error)
+                        preference.isEnabled = true
+                        bloomFilterAdBlocker.populateAdBlockerFromDataSource(true)
+                        showDefinitionsError()
+                    }
+                )
+        )
+    }
+
+    private fun showDefinitionsError() {
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.malware_definitions_update_failed_title)
+            .setMessage(R.string.malware_definitions_update_failed)
+            .setPositiveButton(R.string.action_ok, null)
+            .show()
+    }
+
+    private fun definitionSourceLabel(source: MalwareDefinitionSource): String {
+        val values = resources.getStringArray(R.array.malware_definition_source_values)
+        val labels = resources.getStringArray(R.array.malware_definition_source_labels)
+        return labels.getOrElse(values.indexOf(source.apiId)) { source.apiId }
+    }
+
     private fun updateDefinitions() {
         val preference = findPreference<Preference>(DEFINITIONS) ?: return
         preference.isEnabled = false
         preference.setSummary(R.string.malware_definitions_updating)
         val cancellation = VirusTotalCancellationSignal()
         disposables.add(
-            Single.fromCallable { localDatabase.update(cancellation, force = true) }
+            Single.fromCallable {
+                val info = localDatabase.update(cancellation, force = true)
+                if (userPreferences.malwareDefinitionSource != MalwareDefinitionSource.BUNDLED) {
+                    val installed = runBlocking { snapshotManager.downloadMalwareDefinitions() }
+                    bloomFilterAdBlocker.populateAdBlockerFromDataSource(true)
+                    check(installed) { "Malware definition source download failed" }
+                }
+                info
+            }
                 .subscribeOn(networkScheduler)
                 .observeOn(mainScheduler)
                 .subscribeBy(
@@ -215,7 +292,6 @@ class VirusTotalSettingsFragment : AbstractSettingsFragment() {
         const val SCAN_VIDEOS = "virus_total_scan_videos"
         const val PRIVACY = "virus_total_privacy"
         const val VIRUS_TOTAL_PRIVACY_URL = "https://docs.virustotal.com/docs/privacy-policy"
-        const val DEFINITIONS_SOURCE_URL = "https://github.com/MaintainTeam/HypatiaDatabases"
         const val TAG = "MalwareScannerSettings"
     }
 }

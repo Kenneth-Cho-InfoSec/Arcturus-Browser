@@ -14,7 +14,7 @@
             android:summary="@string/malware_scanner_disclaimer_summary"
             android:title="@string/malware_scanner_disclaimer" />
         <Preference
-            android:icon="@drawable/ic_action_refresh"
+            android:icon="@drawable/ic_settings_hosts_source"
             android:key="malware_definitions"
             android:summary="@string/malware_definitions_missing"
             android:title="@string/malware_definitions" />
@@ -25,19 +25,19 @@
             android:summary="@string/malware_definitions_auto_update_summary"
             android:title="@string/malware_definitions_auto_update" />
         <Preference
-            android:icon="@drawable/ic_settings_info"
+            android:icon="@drawable/ic_favicon_web_asset"
             android:key="malware_definitions_source"
             android:summary="@string/malware_definitions_source_summary"
-            android:title="@string/malware_definitions_source" />
+            android:title="@string/malware_definition_source" />
         <SwitchPreferenceCompat
             android:defaultValue="false"
-            android:icon="@drawable/ic_settings_malware_horse"
+            android:icon="@drawable/ic_settings_image_off"
             android:key="virus_total_scan_images"
             android:summary="@string/virus_total_scan_images_summary"
             android:title="@string/virus_total_scan_images" />
         <SwitchPreferenceCompat
             android:defaultValue="false"
-            android:icon="@drawable/ic_settings_malware_horse"
+            android:icon="@drawable/ic_settings_webrtc"
             android:key="virus_total_scan_videos"
             android:summary="@string/virus_total_scan_videos_summary"
             android:title="@string/virus_total_scan_videos" />
@@ -46,17 +46,17 @@
     <PreferenceCategory android:title="@string/virus_total_optional">
         <SwitchPreferenceCompat
             android:defaultValue="false"
-            android:icon="@drawable/ic_settings_malware_horse"
+            android:icon="@drawable/ic_settings_globe"
             android:key="virus_total_cloud_enabled"
             android:summary="@string/virus_total_cloud_enabled_summary"
             android:title="@string/virus_total_cloud_enabled" />
         <Preference
-            android:icon="@drawable/ic_settings_privacy"
+            android:icon="@drawable/ic_settings_api_key"
             android:key="virus_total_api_key"
             android:summary="@string/virus_total_api_key_missing"
             android:title="@string/virus_total_api_key" />
         <Preference
-            android:icon="@drawable/ic_settings_info"
+            android:icon="@drawable/ic_settings_privacy"
             android:key="virus_total_privacy"
             android:summary="@string/virus_total_privacy_summary"
             android:title="@string/virus_total_privacy" />

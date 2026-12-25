@@ -14,13 +14,13 @@
             android:title="@string/fullscreen" />
         <SwitchPreferenceCompat
             android:defaultValue="false"
-            android:icon="@drawable/ic_action_desktop"
+            android:icon="@drawable/ic_settings_rail_hide"
             android:key="hide_rail_in_fullscreen"
             android:title="@string/hide_rail_in_fullscreen"
             android:summary="@string/hide_rail_in_fullscreen_summary" />
         <SwitchPreferenceCompat
             android:defaultValue="false"
-            android:icon="@drawable/ic_action_desktop"
+            android:icon="@drawable/ic_peek_minimize"
             android:key="rail_auto_hide_on_scroll"
             android:title="@string/rail_auto_hide_on_scroll"
             android:summary="@string/rail_auto_hide_on_scroll_summary" />
@@ -31,19 +31,19 @@
             android:title="@string/settings_black_status_bar" />
         <SwitchPreferenceCompat
             android:defaultValue="true"
-            android:icon="@drawable/ic_action_desktop"
+            android:icon="@drawable/ic_webpage"
             android:key="wideViewPort"
             android:summary="@string/recommended"
             android:title="@string/wideViewPort" />
         <SwitchPreferenceCompat
             android:defaultValue="true"
-            android:icon="@drawable/ic_action_desktop"
+            android:icon="@drawable/ic_page_tools"
             android:key="overViewMode"
             android:summary="@string/recommended"
             android:title="@string/overViewMode" />
         <SwitchPreferenceCompat
             android:defaultValue="false"
-            android:icon="@drawable/ic_settings_text"
+            android:icon="@drawable/ic_favicon_article"
             android:key="text_reflow"
             android:title="@string/reflow" />
         <Preference
@@ -55,33 +55,33 @@
             android:key="text_size"
             android:title="@string/title_text_size" />
         <Preference
-            android:icon="@drawable/ic_settings_text"
+            android:icon="@drawable/ic_settings_custom_font"
             android:key="custom_font"
             android:summary="@string/settings_custom_font_summary"
             android:title="@string/settings_custom_font" />
         <Preference
-            android:icon="@drawable/ic_action_desktop"
+            android:icon="@drawable/ic_settings_wallpaper"
             android:key="homepage_wallpaper"
             android:title="@string/settings_homepage_wallpaper" />
         <Preference
-            android:icon="@drawable/ic_action_desktop"
+            android:icon="@drawable/ic_homepage_params"
             android:key="homepage_source"
             android:title="@string/settings_homepage_source" />
         <Preference
-            android:icon="@drawable/ic_settings_text"
+            android:icon="@drawable/ic_action_tab_grid"
             android:key="homepage_layout"
             android:title="@string/settings_homepage_layout" />
         <Preference
-            android:icon="@drawable/ic_settings_text"
+            android:icon="@drawable/ic_action_edit"
             android:key="homepage_editor"
             android:title="@string/settings_homepage_editor" />
         <Preference
-            android:icon="@drawable/ic_action_invert"
+            android:icon="@drawable/ic_action_palette"
             android:key="accent_palette"
             android:title="@string/settings_accent_palette" />
         <SwitchPreferenceCompat
             android:defaultValue="false"
-            android:icon="@drawable/ic_action_invert"
+            android:icon="@drawable/ic_android_logo"
             android:key="match_system_accent"
             android:title="@string/settings_match_system_accent"
             android:summary="@string/settings_match_system_accent_summary" />
@@ -93,29 +93,29 @@
             android:summary="@string/settings_homepage_datetime_summary" />
         <SwitchPreferenceCompat
             android:defaultValue="true"
-            android:icon="@drawable/ic_settings_shield"
+            android:icon="@drawable/ic_homepage_threat"
             android:key="homepage_shield_stats_enabled"
             android:title="@string/settings_homepage_show_shield_stats"
             android:summary="@string/settings_homepage_show_shield_stats_summary" />
         <Preference
-            android:icon="@drawable/ic_history"
+            android:icon="@drawable/ic_settings_time_format"
             android:key="homepage_time_format"
             android:title="@string/settings_homepage_time_format" />
         <Preference
-            android:icon="@drawable/ic_history"
+            android:icon="@drawable/ic_settings_date_format"
             android:key="homepage_date_format"
             android:title="@string/settings_homepage_date_format" />
         <Preference
-            android:icon="@drawable/ic_settings_text"
+            android:icon="@drawable/ic_settings_opacity"
             android:key="homepage_datetime_opacity"
             android:title="@string/settings_homepage_datetime_opacity" />
         <Preference
-            android:icon="@drawable/ic_action_desktop"
+            android:icon="@drawable/ic_action_swap_rail"
             android:key="rail_position"
             android:title="@string/settings_rail_position"
             android:summary="@string/settings_rail_position_summary" />
         <Preference
-            android:icon="@drawable/ic_action_desktop"
+            android:icon="@drawable/ic_settings_rail_size"
             android:key="rail_size"
             android:title="@string/settings_rail_size" />
         <Preference
@@ -129,16 +129,16 @@
             android:title="@string/settings_rail_menu_studio"
             android:summary="@string/settings_rail_menu_studio_summary" />
         <Preference
-            android:icon="@drawable/ic_action_invert"
+            android:icon="@drawable/ic_homepage_params"
             android:key="surface_geometry_studio"
             android:title="@string/settings_surface_geometry_studio"
             android:summary="@string/settings_surface_geometry_studio_summary" />
         <Preference
-            android:icon="@drawable/ic_action_invert"
+            android:icon="@drawable/ic_settings_wallpaper"
             android:key="rail_background_image"
             android:title="@string/settings_rail_background_image" />
         <Preference
-            android:icon="@drawable/ic_action_invert"
+            android:icon="@drawable/ic_action_desktop"
             android:key="settings_background_image"
             android:title="@string/settings_settings_background_image" />
         <Preference
@@ -147,12 +147,12 @@
             android:title="@string/settings_tab_drawer_layout"
             android:summary="@string/settings_tab_drawer_layout_summary" />
         <Preference
-            android:icon="@drawable/ic_action_expand"
+            android:icon="@drawable/ic_settings_gesture"
             android:key="gesture_studio"
             android:title="@string/settings_gesture_studio"
             android:summary="@string/settings_gesture_studio_summary" />
         <Preference
-            android:icon="@drawable/ic_settings_download"
+            android:icon="@drawable/ic_settings_sliders"
             android:key="ui_theme_presets"
             android:title="@string/settings_ui_theme_presets"
             android:summary="@string/settings_ui_theme_presets_summary" />
@@ -164,41 +164,41 @@
             android:title="@string/settings_post_tab_mode" />
         <SwitchPreferenceCompat
             android:defaultValue="true"
-            android:icon="@drawable/ic_action_tabs"
+            android:icon="@drawable/ic_peek_minimize"
             android:key="post_tab_peek_enabled"
             android:summary="@string/settings_post_tab_peek_summary"
             android:title="@string/settings_post_tab_peek" />
         <SwitchPreferenceCompat
             android:defaultValue="true"
-            android:icon="@drawable/ic_action_tabs"
+            android:icon="@drawable/ic_peek_maximize"
             android:key="post_tab_peek_external_only"
             android:summary="@string/settings_post_tab_peek_external_summary"
             android:title="@string/settings_post_tab_peek_external" />
         <Preference
-            android:icon="@drawable/ic_peek_maximize"
+            android:icon="@drawable/ic_settings_sliders"
             android:key="peek_button_order"
             android:summary="@string/settings_peek_button_order_summary"
             android:title="@string/settings_peek_button_order" />
         <Preference
-            android:icon="@drawable/ic_peek_maximize"
+            android:icon="@drawable/ic_settings_gesture"
             android:key="peek_tap_gesture_mode"
             android:summary="@string/settings_peek_tap_gesture_mode_summary"
             android:title="@string/settings_peek_tap_gesture_mode" />
         <SwitchPreferenceCompat
             android:defaultValue="true"
-            android:icon="@drawable/ic_action_tabs"
+            android:icon="@drawable/ic_settings_bridge"
             android:key="post_tab_trails_enabled"
             android:summary="@string/settings_post_tab_trails_summary"
             android:title="@string/settings_post_tab_trails" />
         <SwitchPreferenceCompat
             android:defaultValue="true"
-            android:icon="@drawable/ic_settings_shield"
+            android:icon="@drawable/ic_settings_pin"
             android:key="post_tab_watchpins_enabled"
             android:summary="@string/settings_post_tab_watchpins_summary"
             android:title="@string/settings_post_tab_watchpins" />
         <SwitchPreferenceCompat
             android:defaultValue="true"
-            android:icon="@drawable/ic_settings_text"
+            android:icon="@drawable/ic_frozen"
             android:key="post_tab_crystallize_enabled"
             android:summary="@string/settings_post_tab_crystallize_summary"
             android:title="@string/settings_post_tab_crystallize" />

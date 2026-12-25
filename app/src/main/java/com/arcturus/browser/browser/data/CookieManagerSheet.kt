@@ -14,6 +14,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.arcturus.browser.R
+import com.arcturus.browser.utils.MotionPolicy
 import com.arcturus.browser.databinding.DialogCookieManagerBinding
 import java.net.URI
 
@@ -66,6 +67,12 @@ class CookieManagerSheet : BottomSheetDialogFragment(), CookieListAdapter.Listen
         (dialog as? BottomSheetDialog)?.behavior?.let { behavior ->
             behavior.peekHeight = (resources.displayMetrics.heightPixels * 0.55).toInt()
             behavior.state = BottomSheetBehavior.STATE_COLLAPSED
+            // Reduced motion: no slide travel, sheet appears in place (Agora parity).
+            if (MotionPolicy.isReduceMotion(requireContext())) {
+                behavior.isDraggable = false
+                behavior.skipCollapsed = true
+                dialog?.window?.setWindowAnimations(0)
+            }
         }
     }
 

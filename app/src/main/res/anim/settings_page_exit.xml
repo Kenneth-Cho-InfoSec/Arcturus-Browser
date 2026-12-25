@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Agora-style subpage exit: slides out to -75% width while scaling 1.0 -> 0.94 and fading out. -->
+<set xmlns:android="http://schemas.android.com/apk/res/android">
+    <translate
+        android:duration="350"
+        android:fromXDelta="0%p"
+        android:interpolator="@anim/bezier_decelerate"
+        android:toXDelta="-75%p" />
+    <scale
+        android:duration="350"
+        android:fromXScale="1.0"
+        android:fromYScale="1.0"
+        android:interpolator="@anim/bezier_decelerate"
+        android:pivotX="50%p"
+        android:pivotY="50%p"
+        android:toXScale="0.94"
+        android:toYScale="0.94" />
+    <alpha
+        android:duration="350"
+        android:fromAlpha="1.0"
+        android:interpolator="@anim/bezier_decelerate"
+        android:toAlpha="0.0" />
+</set>

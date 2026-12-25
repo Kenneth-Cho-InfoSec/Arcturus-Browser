@@ -35,4 +35,5 @@
     <dimen name="desktop_tab_height">40dp</dimen>
 
     <dimen name="progress_bar_height">2dp</dimen>
+    <dimen name="markdown_indent">16dp</dimen>
 </resources>

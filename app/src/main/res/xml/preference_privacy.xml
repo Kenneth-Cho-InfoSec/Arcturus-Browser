@@ -8,24 +8,24 @@
             android:summary="@string/cookie_manager_summary"
             android:title="@string/cookie_manager"/>
         <Preference
-            android:icon="@drawable/ic_settings_privacy"
+            android:icon="@drawable/ic_settings_export"
             android:key="profile_snapshot_export"
             android:summary="@string/settings_profile_snapshot_export_summary"
             android:title="@string/settings_profile_snapshot_export"/>
         <Preference
-            android:icon="@drawable/ic_settings_download"
+            android:icon="@drawable/ic_insert"
             android:key="profile_snapshot_import"
             android:summary="@string/settings_profile_snapshot_import_summary"
             android:title="@string/settings_profile_snapshot_import"/>
         <SwitchPreferenceCompat
             android:defaultValue="false"
-            android:icon="@drawable/ic_settings_shield"
+            android:icon="@drawable/ic_secured"
             android:key="https_only_mode"
             android:summary="@string/settings_https_only_mode_summary"
             android:title="@string/settings_https_only_mode"/>
         <SwitchPreferenceCompat
             android:defaultValue="true"
-            android:icon="@drawable/ic_settings_shield"
+            android:icon="@drawable/ic_settings_tracking_strip"
             android:key="strip_tracking_params"
             android:summary="@string/settings_strip_tracking_params_summary"
             android:title="@string/settings_strip_tracking_params"/>
@@ -37,58 +37,58 @@
             android:title="@string/settings_navigation_threat_guard"/>
         <SwitchPreferenceCompat
             android:defaultValue="false"
-            android:icon="@drawable/ic_settings_privacy"
+            android:icon="@drawable/ic_unsecured"
             android:key="third_party"
             android:title="@string/third_party"/>
         <SwitchPreferenceCompat
             android:defaultValue="false"
-            android:icon="@drawable/ic_settings_privacy"
+            android:icon="@drawable/ic_settings_do_not_track"
             android:key="do_not_track"
             android:title="@string/do_not_track"/>
         <SwitchPreferenceCompat
             android:defaultValue="false"
-            android:icon="@drawable/ic_settings_shield"
+            android:icon="@drawable/ic_settings_globe"
             android:key="remove_identifying_headers"
             android:title="@string/remove_identifying_headers"/>
         <SwitchPreferenceCompat
             android:defaultValue="false"
-            android:icon="@drawable/ic_settings_globe"
+            android:icon="@drawable/ic_settings_webrtc"
             android:key="webrtc_support"
             android:title="@string/webrtc_support"/>
         <SwitchPreferenceCompat
             android:defaultValue="false"
-            android:icon="@drawable/ic_action_delete"
+            android:icon="@drawable/ic_settings_cache_clear"
             android:key="clear_cache_exit"
             android:title="@string/cache"/>
         <SwitchPreferenceCompat
             android:defaultValue="false"
-            android:icon="@drawable/ic_action_delete"
+            android:icon="@drawable/ic_settings_history_clear"
             android:key="clear_history_exit"
             android:title="@string/clear_history_exit"/>
         <SwitchPreferenceCompat
             android:defaultValue="false"
-            android:icon="@drawable/ic_action_delete"
+            android:icon="@drawable/ic_settings_cookie_clear"
             android:key="clear_cookies_exit"
             android:title="@string/clear_cookies_exit"/>
         <SwitchPreferenceCompat
             android:defaultValue="false"
-            android:icon="@drawable/ic_action_delete"
+            android:icon="@drawable/ic_settings_storage_clear"
             android:key="clear_webstorage_exit"
             android:title="@string/clear_web_storage_exit"/>
         <Preference
-            android:icon="@drawable/ic_action_delete"
+            android:icon="@drawable/ic_settings_cache_clear"
             android:key="clear_cache"
             android:title="@string/clear_cache"/>
         <Preference
-            android:icon="@drawable/ic_action_delete"
+            android:icon="@drawable/ic_settings_history_clear"
             android:key="clear_history"
             android:title="@string/clear_history"/>
         <Preference
-            android:icon="@drawable/ic_action_delete"
+            android:icon="@drawable/ic_settings_cookie_clear"
             android:key="clear_cookies"
             android:title="@string/clear_cookies"/>
         <Preference
-            android:icon="@drawable/ic_action_delete"
+            android:icon="@drawable/ic_settings_storage_clear"
             android:key="clear_webstorage"
             android:title="@string/clear_web_storage"/>
     </PreferenceCategory>

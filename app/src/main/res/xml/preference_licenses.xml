@@ -20,17 +20,22 @@
         <Preference android:icon="@drawable/ic_settings_info" android:title="LeakCanary (debug builds only)" android:summary="LeakCanary 2.14 • Apache-2.0" android:selectable="false" />
     </PreferenceCategory>
     <PreferenceCategory android:title="Licence texts and source">
-        <Preference android:title="Licence texts and source code" android:summary="https://github.com/Kenneth-Cho-InfoSec/Solipsism/blob/main/LICENSE" android:selectable="false" />
-        <Preference android:title="Apache License 2.0" android:summary="https://www.apache.org/licenses/LICENSE-2.0">
+        <Preference android:icon="@drawable/ic_settings_info"
+            android:title="Licence texts and source code" android:summary="https://github.com/Kenneth-Cho-InfoSec/Solipsism/blob/main/LICENSE" android:selectable="false" />
+        <Preference android:icon="@drawable/ic_settings_info"
+            android:title="Apache License 2.0" android:summary="https://www.apache.org/licenses/LICENSE-2.0">
             <intent android:action="android.intent.action.VIEW" android:data="https://www.apache.org/licenses/LICENSE-2.0" />
         </Preference>
-        <Preference android:title="MIT License" android:summary="https://opensource.org/license/mit">
+        <Preference android:icon="@drawable/ic_settings_info"
+            android:title="MIT License" android:summary="https://opensource.org/license/mit">
             <intent android:action="android.intent.action.VIEW" android:data="https://opensource.org/license/mit" />
         </Preference>
-        <Preference android:title="MIT-0 License" android:summary="https://spdx.org/licenses/MIT-0.html">
+        <Preference android:icon="@drawable/ic_settings_info"
+            android:title="MIT-0 License" android:summary="https://spdx.org/licenses/MIT-0.html">
             <intent android:action="android.intent.action.VIEW" android:data="https://spdx.org/licenses/MIT-0.html" />
         </Preference>
-        <Preference android:title="CDDL-1.1 and GPL Classpath Exception" android:summary="https://glassfish.org/public/CDDL+GPL.html">
+        <Preference android:icon="@drawable/ic_settings_info"
+            android:title="CDDL-1.1 and GPL Classpath Exception" android:summary="https://glassfish.org/public/CDDL+GPL.html">
             <intent android:action="android.intent.action.VIEW" android:data="https://glassfish.org/public/CDDL+GPL.html" />
         </Preference>
     </PreferenceCategory>

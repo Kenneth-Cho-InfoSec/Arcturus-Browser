@@ -242,49 +242,49 @@
     </style>
 
     <style name="ThemeOverlay.Arcturus.Accent.Teal_Dark" parent="ThemeOverlay.Arcturus.Accent.Base.Dark">
-        <item name="colorAccent">#80D5D1</item><item name="colorPrimary">#00504F</item><item name="colorPrimaryContainer">#00504F</item>
+        <item name="colorAccent">#80D5D1</item><item name="colorPrimary">#80D5D1</item><item name="colorPrimaryContainer">#00504F</item>
         <item name="colorSurface">#101918</item><item name="colorSurfaceContainerLow">#141D1C</item><item name="colorSurfaceContainer">#172120</item><item name="colorSurfaceContainerHigh">#222B2A</item><item name="colorSurfaceContainerHighest">#2D3635</item>
         <item name="colorSecondary">#B0CCCA</item><item name="colorSecondaryContainer">#324B49</item>
         <item name="colorTertiary">#D6BEE6</item><item name="colorTertiaryContainer">#534160</item>
     </style>
     <style name="ThemeOverlay.Arcturus.Accent.Blue_Dark" parent="ThemeOverlay.Arcturus.Accent.Base.Dark">
-        <item name="colorAccent">#B1C5FF</item><item name="colorPrimary">#084399</item><item name="colorPrimaryContainer">#084399</item>
+        <item name="colorAccent">#B1C5FF</item><item name="colorPrimary">#B1C5FF</item><item name="colorPrimaryContainer">#084399</item>
         <item name="colorSurface">#10141F</item><item name="colorSurfaceContainerLow">#151A27</item><item name="colorSurfaceContainer">#1B2232</item><item name="colorSurfaceContainerHigh">#252E42</item><item name="colorSurfaceContainerHighest">#303B53</item>
         <item name="colorSecondary">#C0C6DD</item><item name="colorSecondaryContainer">#414659</item>
         <item name="colorTertiary">#E2BBDD</item><item name="colorTertiaryContainer">#5A3F58</item>
     </style>
     <style name="ThemeOverlay.Arcturus.Accent.Indigo_Dark" parent="ThemeOverlay.Arcturus.Accent.Base.Dark">
-        <item name="colorAccent">#BEC2FF</item><item name="colorPrimary">#37349A</item><item name="colorPrimaryContainer">#37349A</item>
+        <item name="colorAccent">#BEC2FF</item><item name="colorPrimary">#BEC2FF</item><item name="colorPrimaryContainer">#37349A</item>
         <item name="colorSurface">#11111F</item><item name="colorSurfaceContainerLow">#17172A</item><item name="colorSurfaceContainer">#1F1F38</item><item name="colorSurfaceContainerHigh">#29294A</item><item name="colorSurfaceContainerHighest">#34345C</item>
         <item name="colorSecondary">#C5C5E0</item><item name="colorSecondaryContainer">#45455B</item>
         <item name="colorTertiary">#E8B9C9</item><item name="colorTertiaryContainer">#5B414A</item>
     </style>
     <style name="ThemeOverlay.Arcturus.Accent.Purple_Dark" parent="ThemeOverlay.Arcturus.Accent.Base.Dark">
-        <item name="colorAccent">#D0BCFF</item><item name="colorPrimary">#4F378B</item><item name="colorPrimaryContainer">#4F378B</item>
+        <item name="colorAccent">#D0BCFF</item><item name="colorPrimary">#D0BCFF</item><item name="colorPrimaryContainer">#4F378B</item>
         <item name="colorSurface">#15101F</item><item name="colorSurfaceContainerLow">#1C1628</item><item name="colorSurfaceContainer">#261E36</item><item name="colorSurfaceContainerHigh">#32284A</item><item name="colorSurfaceContainerHighest">#3E325D</item>
         <item name="colorSecondary">#D0C2D8</item><item name="colorSecondaryContainer">#4A4458</item>
         <item name="colorTertiary">#F5B9A8</item><item name="colorTertiaryContainer">#603D35</item>
     </style>
     <style name="ThemeOverlay.Arcturus.Accent.Pink_Dark" parent="ThemeOverlay.Arcturus.Accent.Base.Dark">
-        <item name="colorAccent">#FFB0CA</item><item name="colorPrimary">#8F0F4C</item><item name="colorPrimaryContainer">#8F0F4C</item>
+        <item name="colorAccent">#FFB0CA</item><item name="colorPrimary">#FFB0CA</item><item name="colorPrimaryContainer">#8F0F4C</item>
         <item name="colorSurface">#1E1018</item><item name="colorSurfaceContainerLow">#28151F</item><item name="colorSurfaceContainer">#351C29</item><item name="colorSurfaceContainerHigh">#452436</item><item name="colorSurfaceContainerHighest">#552B42</item>
         <item name="colorSecondary">#E4BDC8</item><item name="colorSecondaryContainer">#5A3F48</item>
         <item name="colorTertiary">#E5C58D</item><item name="colorTertiaryContainer">#59441F</item>
     </style>
     <style name="ThemeOverlay.Arcturus.Accent.Red_Dark" parent="ThemeOverlay.Arcturus.Accent.Base.Dark">
-        <item name="colorAccent">#FFB4AB</item><item name="colorPrimary">#930006</item><item name="colorPrimaryContainer">#930006</item>
+        <item name="colorAccent">#FFB4AB</item><item name="colorPrimary">#FFB4AB</item><item name="colorPrimaryContainer">#930006</item>
         <item name="colorSurface">#1D1010</item><item name="colorSurfaceContainerLow">#271515</item><item name="colorSurfaceContainer">#351C1C</item><item name="colorSurfaceContainerHigh">#452424</item><item name="colorSurfaceContainerHighest">#572C2C</item>
         <item name="colorSecondary">#E7BDB8</item><item name="colorSecondaryContainer">#5D3F3C</item>
         <item name="colorTertiary">#DFC58A</item><item name="colorTertiaryContainer">#55451B</item>
     </style>
     <style name="ThemeOverlay.Arcturus.Accent.Orange_Dark" parent="ThemeOverlay.Arcturus.Accent.Base.Dark">
-        <item name="colorAccent">#FFB695</item><item name="colorPrimary">#8B2F00</item><item name="colorPrimaryContainer">#8B2F00</item>
+        <item name="colorAccent">#FFB695</item><item name="colorPrimary">#FFB695</item><item name="colorPrimaryContainer">#8B2F00</item>
         <item name="colorSurface">#1D140E</item><item name="colorSurfaceContainerLow">#281B12</item><item name="colorSurfaceContainer">#352319</item><item name="colorSurfaceContainerHigh">#452E21</item><item name="colorSurfaceContainerHighest">#573A28</item>
         <item name="colorSecondary">#E6BFAE</item><item name="colorSecondaryContainer">#5C4035</item>
         <item name="colorTertiary">#D2CC8D</item><item name="colorTertiaryContainer">#4D4D1F</item>
     </style>
     <style name="ThemeOverlay.Arcturus.Accent.Green_Dark" parent="ThemeOverlay.Arcturus.Accent.Base.Dark">
-        <item name="colorAccent">#88D992</item><item name="colorPrimary">#00531F</item><item name="colorPrimaryContainer">#00531F</item>
+        <item name="colorAccent">#88D992</item><item name="colorPrimary">#88D992</item><item name="colorPrimaryContainer">#00531F</item>
         <item name="colorSurface">#101B14</item><item name="colorSurfaceContainerLow">#14261A</item><item name="colorSurfaceContainer">#1B3221</item><item name="colorSurfaceContainerHigh">#26442D</item><item name="colorSurfaceContainerHighest">#31573A</item>
         <item name="colorSecondary">#B8CCB5</item><item name="colorSecondaryContainer">#394B39</item>
         <item name="colorTertiary">#A7CFDF</item><item name="colorTertiaryContainer">#1E4D5F</item>
@@ -492,8 +492,12 @@
     <style name="ArcturusDrawerPanel">
         <item name="android:layout_width">@dimen/navigation_drawer_max_width</item>
         <item name="android:layout_height">match_parent</item>
-        <item name="android:layout_margin">@dimen/chrome_outer_margin</item>
-        <item name="android:background">@drawable/arcturus_panel_background</item>
+        <!-- No bottom margin: the panel runs to the screen edge (see drawer inset handling). -->
+        <item name="android:layout_marginStart">@dimen/chrome_outer_margin</item>
+        <item name="android:layout_marginTop">@dimen/chrome_outer_margin</item>
+        <item name="android:layout_marginEnd">@dimen/chrome_outer_margin</item>
+        <item name="android:layout_marginBottom">0dp</item>
+        <item name="android:background">@drawable/arcturus_panel_background_flat</item>
         <item name="android:clickable">true</item>
         <item name="android:focusable">true</item>
         <item name="android:padding">@dimen/chrome_inner_margin</item>
@@ -577,5 +581,16 @@
     </style>
 
     <!-- Text Customization -->
+
+    <!-- Tab preview image corners. Outer card radius is @dimen/browser_row_corner_radius (20dp).
+         Concentric inset rule r_inner = r_outer - inset (Apple HIG nested corners):
+         bottom inset is the 6dp card padding (20-6=14dp); top sits against the header row, 8dp. -->
+    <style name="ShapeAppearance.TabPreview" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">8dp</item>
+        <item name="cornerSizeTopRight">8dp</item>
+        <item name="cornerSizeBottomLeft">14dp</item>
+        <item name="cornerSizeBottomRight">14dp</item>
+    </style>
 
 </resources>

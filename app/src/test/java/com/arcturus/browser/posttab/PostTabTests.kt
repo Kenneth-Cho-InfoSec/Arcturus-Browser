@@ -111,6 +111,9 @@ class PostTabTests {
         prefs.edit().clear().apply()
         val userPrefs = UserPreferences(prefs, ScreenSize(app))
 
+        // Peek is off by default; enable it so the master-toggle assertions below cover it.
+        assertThat(userPrefs.isPeekActive).isFalse()
+        userPrefs.postTabPeekEnabled = true
         assertThat(userPrefs.isPeekActive).isTrue()
         assertThat(userPrefs.isTrailsActive).isTrue()
         assertThat(userPrefs.isWatchpinsActive).isTrue()
