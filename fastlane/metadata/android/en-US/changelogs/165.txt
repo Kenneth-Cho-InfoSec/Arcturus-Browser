@@ -1,0 +1,9 @@
+Merry Christmas
+
+Arcturus Browser 10.0.0 polish update:
+- New experimental particle tab vanish (debug opt-in).
+- Userscript editor gains find/replace, auto-indent and bracket pairing, draft restore, metadata validation, and URL match testing.
+- Malware definition source chooser with on-demand downloads.
+- Unique icons across settings, Material 3 dialogs, and square flush-to-bottom tab/bookmark panels.
+- Smoother settings motion with reduced-motion support.
+- Release notes popup with Markdown and banner.
