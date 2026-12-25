@@ -21,7 +21,7 @@
     </PreferenceCategory>
     <PreferenceCategory android:title="Licence texts and source">
         <Preference android:icon="@drawable/ic_settings_info"
-            android:title="Licence texts and source code" android:summary="https://github.com/Kenneth-Cho-InfoSec/Solipsism/blob/main/LICENSE" android:selectable="false" />
+            android:title="Licence texts and source code" android:summary="https://github.com/Kenneth-Cho-InfoSec/Arcturus-Browser/blob/main/LICENSE" android:selectable="false" />
         <Preference android:icon="@drawable/ic_settings_info"
             android:title="Apache License 2.0" android:summary="https://www.apache.org/licenses/LICENSE-2.0">
             <intent android:action="android.intent.action.VIEW" android:data="https://www.apache.org/licenses/LICENSE-2.0" />

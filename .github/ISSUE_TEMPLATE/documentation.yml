@@ -16,7 +16,7 @@ body:
     attributes:
       label: Documentation location
       description: Link to the page, README section, wiki page, setting, or feature involved.
-      placeholder: https://github.com/Kenneth-Cho-InfoSec/Solipsism/wiki/...
+      placeholder: https://github.com/Kenneth-Cho-InfoSec/Arcturus-Browser/wiki/...
     validations:
       required: true
 

@@ -180,7 +180,7 @@ class BrowserApp : Application() {
     companion object {
         private val legacyBookmarkReplacements = mapOf(
             "https://github.com/anthonycr/Lightning-Browser/releases" to BookmarkReplacement(
-                url = "https://github.com/Kenneth-Cho-InfoSec/Solipsism/releases",
+                url = "https://github.com/Kenneth-Cho-InfoSec/Arcturus-Browser/releases",
                 title = "Changelog"
             ),
             "https://twitter.com/RestainoAnthony" to BookmarkReplacement(

@@ -13,7 +13,7 @@ function release(assetNames: string[]): GitHubRelease {
     tag_name: 'v1',
     body: '',
     html_url:
-      'https://github.com/Kenneth-Cho-InfoSec/Solipsism/releases/tag/v1',
+      'https://github.com/Kenneth-Cho-InfoSec/Arcturus-Browser/releases/tag/v1',
     published_at: '2026-01-01T00:00:00Z',
     created_at: '2026-01-01T00:00:00Z',
     draft: false,
@@ -28,7 +28,7 @@ function release(assetNames: string[]): GitHubRelease {
       name,
       size: 1_500_000,
       download_count: 2,
-      browser_download_url: `https://github.com/Kenneth-Cho-InfoSec/Solipsism/releases/download/v1/${name}`,
+      browser_download_url: `https://github.com/Kenneth-Cho-InfoSec/Arcturus-Browser/releases/download/v1/${name}`,
       content_type: 'application/octet-stream',
       updated_at: '2026-01-01T00:00:00Z',
     })),

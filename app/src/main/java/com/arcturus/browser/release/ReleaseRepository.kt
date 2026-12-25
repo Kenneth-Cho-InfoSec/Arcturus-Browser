@@ -35,7 +35,7 @@ class ReleaseRepository {
         pickFromManifest: (List<ReleaseInfo>) -> ReleaseInfo?,
     ): ReleaseInfo? = runCatching {
         fetchManifest()?.let(pickFromManifest)
-            ?: fetchJson("https://api.github.com/repos/Kenneth-Cho-InfoSec/Solipsism/releases/$fallbackPath")
+            ?: fetchJson("https://api.github.com/repos/Kenneth-Cho-InfoSec/Arcturus-Browser/releases/$fallbackPath")
                 ?.let(::parseRelease)
     }.getOrNull()
 

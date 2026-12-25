@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-const REPOSITORY = 'Kenneth-Cho-InfoSec/Solipsism';
+const REPOSITORY = 'Kenneth-Cho-InfoSec/Arcturus-Browser';
 export const GITHUB_API = `https://api.github.com/repos/${REPOSITORY}`;
 const CACHE_TTL = 5 * 60 * 1000;
 

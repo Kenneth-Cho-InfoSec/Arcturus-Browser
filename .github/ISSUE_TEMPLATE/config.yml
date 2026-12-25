@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: Security vulnerability
-    url: https://github.com/Kenneth-Cho-InfoSec/Solipsism/security/policy
+    url: https://github.com/Kenneth-Cho-InfoSec/Arcturus-Browser/security/policy
     about: Please report security vulnerabilities privately using the security policy.

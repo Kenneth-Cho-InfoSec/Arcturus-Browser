@@ -156,7 +156,7 @@ async function initialise(root: HTMLElement): Promise<void> {
     status?.remove();
   } catch (error) {
     if (status)
-      status.innerHTML = `<div class="notice"><strong>Live release data is temporarily unavailable.</strong><p>${escapeHtml(error instanceof Error ? error.message : 'Please try again shortly.')}</p><a href="https://github.com/Kenneth-Cho-InfoSec/Solipsism/releases"${external}>Browse releases on GitHub ↗</a></div>`;
+      status.innerHTML = `<div class="notice"><strong>Live release data is temporarily unavailable.</strong><p>${escapeHtml(error instanceof Error ? error.message : 'Please try again shortly.')}</p><a href="https://github.com/Kenneth-Cho-InfoSec/Arcturus-Browser/releases"${external}>Browse releases on GitHub ↗</a></div>`;
   }
 }
 

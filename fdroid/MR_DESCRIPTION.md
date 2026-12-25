@@ -2,7 +2,7 @@
 
 Adds metadata for `com.arcturus.browser`.
 
-Upstream repository: https://github.com/Kenneth-Cho-InfoSec/Solipsism
+Upstream repository: https://github.com/Kenneth-Cho-InfoSec/Arcturus-Browser
 
 Version submitted:
 

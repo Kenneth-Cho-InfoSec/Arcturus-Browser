@@ -6,7 +6,7 @@ Arcturus is an open-source, privacy-focused Android browser built around a rail-
 
 ## Quick start
 
-1. Install Arcturus from the [GitHub Releases](https://github.com/Kenneth-Cho-InfoSec/Solipsism/releases) page or from [F-Droid](https://f-droid.org/).
+1. Install Arcturus from the [GitHub Releases](https://github.com/Kenneth-Cho-InfoSec/Arcturus-Browser/releases) page or from [F-Droid](https://f-droid.org/).
 2. Open a new tab from the tab button at the top of the rail.
 3. Enter a web address or search term in the address field.
 4. Use the rail for back, forward, home, bookmarks, tabs, refresh and more actions.
@@ -253,7 +253,7 @@ Allow the import to finish, return to the browser and reopen the bookmarks page.
 
 ## Privacy and open source
 
-Arcturus is distributed under the [Mozilla Public License 2.0](LICENSE). Source code, issues and release APKs are available in the [GitHub repository](https://github.com/Kenneth-Cho-InfoSec/Solipsism).
+Arcturus is distributed under the [Mozilla Public License 2.0](LICENSE). Source code, issues and release APKs are available in the [GitHub repository](https://github.com/Kenneth-Cho-InfoSec/Arcturus-Browser).
 
 Third-party components and their licences are listed in **Settings → About → Open Source Licences**.
 
@@ -268,4 +268,4 @@ Before opening an issue, update to the latest release and retest with the defaul
 - Expected and actual behaviour
 - A screenshot or screen recording without private information
 
-Report problems on the [GitHub issue tracker](https://github.com/Kenneth-Cho-InfoSec/Solipsism/issues).
+Report problems on the [GitHub issue tracker](https://github.com/Kenneth-Cho-InfoSec/Arcturus-Browser/issues).

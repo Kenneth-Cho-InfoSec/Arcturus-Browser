@@ -2,9 +2,9 @@ import { expect, test } from '@playwright/test';
 
 test('latest APK CTA uses the API-provided asset URL', async ({ page }) => {
   const apkUrl =
-    'https://github.com/Kenneth-Cho-InfoSec/Solipsism/releases/download/v9.9.9/solipsism-universal.apk';
+    'https://github.com/Kenneth-Cho-InfoSec/Arcturus-Browser/releases/download/v9.9.9/solipsism-universal.apk';
   await page.route(
-    'https://api.github.com/repos/Kenneth-Cho-InfoSec/Solipsism/releases/latest',
+    'https://api.github.com/repos/Kenneth-Cho-InfoSec/Arcturus-Browser/releases/latest',
     (route) =>
       route.fulfill({
         json: {
@@ -13,7 +13,7 @@ test('latest APK CTA uses the API-provided asset URL', async ({ page }) => {
           tag_name: 'v9.9.9',
           body: '## Safe notes',
           html_url:
-            'https://github.com/Kenneth-Cho-InfoSec/Solipsism/releases/tag/v9.9.9',
+            'https://github.com/Kenneth-Cho-InfoSec/Arcturus-Browser/releases/tag/v9.9.9',
           published_at: '2026-08-01T00:00:00Z',
           created_at: '2026-08-01T00:00:00Z',
           draft: false,

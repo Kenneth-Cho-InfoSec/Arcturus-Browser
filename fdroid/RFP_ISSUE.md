@@ -16,14 +16,14 @@ Categories:
   - Internet
 License: MPL-2.0
 AuthorName: Kenneth-Cho-InfoSec
-SourceCode: https://github.com/Kenneth-Cho-InfoSec/Solipsism
-IssueTracker: https://github.com/Kenneth-Cho-InfoSec/Solipsism/issues
+SourceCode: https://github.com/Kenneth-Cho-InfoSec/Arcturus-Browser
+IssueTracker: https://github.com/Kenneth-Cho-InfoSec/Arcturus-Browser/issues
 Donate: https://ko-fi.com/kennethchoinfosec
 
 AutoName: Arcturus Browser
 
 RepoType: git
-Repo: https://github.com/Kenneth-Cho-InfoSec/Solipsism.git
+Repo: https://github.com/Kenneth-Cho-InfoSec/Arcturus-Browser.git
 ```
 
 #### Why do you want this app added to F-Droid?

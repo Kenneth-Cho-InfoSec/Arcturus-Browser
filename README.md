@@ -14,7 +14,7 @@
 
 Arcturus Browser is a privacy-focused Android WebView browser built around a rail-first, one-handed interface. Navigation, tabs, search, QR scanning, refresh, bookmarks, and browser tools live in a compact rail on the left or right, leaving the webpage as the main surface.
 
-Latest release: [**Arcturus Browser v10.0.0**](https://github.com/Kenneth-Cho-InfoSec/Solipsism/releases/latest)<br>
+Latest release: [**Arcturus Browser v10.0.0**](https://github.com/Kenneth-Cho-InfoSec/Arcturus-Browser/releases/latest)<br>
 Application ID: `com.arcturus.browser`<br>
 Developer: **Kenneth-Cho-InfoSec**
 
@@ -28,7 +28,7 @@ remains the stable fallback.
 
 To enable Antares:
 
-1. Install the signed Arcturus APK from the [Arcturus releases](https://github.com/Kenneth-Cho-InfoSec/Solipsism/releases).
+1. Install the signed Arcturus APK from the [Arcturus releases](https://github.com/Kenneth-Cho-InfoSec/Arcturus-Browser/releases).
 2. Optional: download and install the matching ARM64 **Antares Engine** APK from the [Antares releases](https://github.com/Kenneth-Cho-InfoSec/Antares/releases) if you prefer the standalone engine.
 3. Open Arcturus and choose Antares in the browser-core chooser or Debug Settings. Arcturus verifies the bundled engine, or the companion package and its signing certificate, before binding.
 4. If Antares is unavailable or a site is incompatible, select Android WebView to return to the stable core.
@@ -37,7 +37,7 @@ Antares is experimental. Complex sites, including YouTube and Amazon, may have i
 interaction, CAPTCHA or media playback behaviour. Core switching is global and applies to all
 tabs. Do not install Antares APKs from unofficial sources.
 
-[![Latest release](https://img.shields.io/github/v/release/Kenneth-Cho-InfoSec/Solipsism?label=latest%20release)](https://github.com/Kenneth-Cho-InfoSec/Solipsism/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/Kenneth-Cho-InfoSec/Arcturus-Browser?label=latest%20release)](https://github.com/Kenneth-Cho-InfoSec/Arcturus-Browser/releases/latest)
 [![F-Droid submission](https://img.shields.io/badge/F--Droid-submission-blue)](https://gitlab.com/Kenneth-Cho-InfoSec/fdroiddata/-/merge_requests/5)
 
 Arcturus is loosely based on the open-source [Lightning Browser](https://github.com/anthonycr/Lightning-Browser). It is a continuation fork: the original project provided an early foundation, while Arcturus has been extensively modernised, secured, redesigned, and customised for current Android WebView, privacy, accessibility, one-handed browsing, and optional Antares rendering.
