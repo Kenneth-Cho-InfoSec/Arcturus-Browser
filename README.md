@@ -299,4 +299,4 @@ If Arcturus is useful to you, development can be supported on [Ko-fi](https://ko
 
 ## License
 
-Arcturus Browser is licensed under the Mozilla Public License 2.0. See [LICENSE](LICENSE).
+Arcturus Browser is licensed under the [Arcturus Public License v1.0](LICENSE) (`ArcPL-1.0`). Third-party and inherited components retain their applicable notices and licence terms.
